@@ -1,0 +1,93 @@
+:root {
+  /* Paper & Ink Base */
+  --bg-butter: #fbf7ee;
+  --bg-card: #fffdf8;
+  --bg-tray: #f3ecdd;
+  --bg-well: #efe6d4;
+  --ink: #231f20;
+  --ink-soft: #5c544f;
+  --ink-muted: #847a72;
+  --line-soft: #e2d7c5;
+
+  /* Pastel Toybox Block Palette */
+  --mint: #b8ebd0;
+  --mint-deep: #246848;
+  --peach: #ffd6ba;
+  --peach-deep: #8c3d15;
+  --sky: #bee3f8;
+  --sky-deep: #1e5375;
+  --lemon: #fce79b;
+  --lemon-deep: #785908;
+  --coral: #ffad9b;
+  --coral-deep: #852618;
+  --blush: #f7d9e3;
+  --blush-deep: #7d284b;
+  --sage: #d4e8c4;
+
+  /* Tactile Physical Elevation */
+  --border-ink: 2px solid var(--ink);
+  --shadow-block: 0 4px 0 var(--ink);
+  --shadow-block-sm: 0 3px 0 var(--ink);
+  --shadow-block-pressed: 0 1px 0 var(--ink);
+  --shadow-soft: 0 8px 24px rgba(35, 31, 32, 0.06);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Springy Playful Motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-butter);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle tactile paper grain overlay (zero grid lines or neon noise) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky-deep);
+  outline-offset: 2px;
+}
