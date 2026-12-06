@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "dailyRule": "1 easy + 1 medium + 1 hard per day",
+  "items": [
+    {
+      "slug": "two-sum-sorted",
+      "title": "Two Sum on a Sorted Shelf",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-06"
+    },
+    {
+      "slug": "interval-scheduling",
+      "title": "Workshop Room Booking (Greedy)",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-06"
+    },
+    {
+      "slug": "dijkstra-shortest-path",
+      "title": "Dijkstra's Shortest Path",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-06"
+    },
+    {
+      "slug": "binary-search-bounds",
+      "title": "Binary Search Half-Cut",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "coin-change-dp",
+      "title": "Minimum Coins Change Table",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "edit-distance-grid",
+      "title": "Levenshtein Edit Distance",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "insertion-sort-cards",
+      "title": "Insertion Sort (Playing Cards)",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "cpu-round-robin",
+      "title": "OS Round-Robin CPU Scheduler",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "kruskal-mst",
+      "title": "Kruskal's Minimum Spanning Tree",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "sliding-window-max-sum",
+      "title": "Fixed Sliding Window Sum",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "jump-game-greedy",
+      "title": "Farthest Reach (Jump Game)",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "topological-sort-kahn",
+      "title": "Course Prerequisites (Kahn's Topo Sort)",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "bfs-level-wave",
+      "title": "Breadth-First Search Wave",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "lru-page-replacement",
+      "title": "OS LRU Page Replacement",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "knapsack-01-table",
+      "title": "0/1 Knapsack Packing Grid",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "tcp-three-way-handshake",
+      "title": "TCP Three-Way Handshake",
+      "course": "networks",
+      "difficulty": "easy",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "monotonic-stack-warm-days",
+      "title": "Next Warmer Day (Monotonic Stack)",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "huffman-coding-tree",
+      "title": "Huffman Prefix Tree Builder",
+      "course": "greedy",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "bst-search-walk",
+      "title": "Binary Search Tree Lookup",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "quicksort-lomuto",
+      "title": "QuickSort Partition Dance",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "bellman-ford-relax",
+      "title": "Bellman-Ford Negative Edges",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "dfa-string-matcher",
+      "title": "DFA State Machine Walk",
+      "course": "theory",
+      "difficulty": "easy",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "gas-station-circuit",
+      "title": "Circular Gas Station Tour",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "b-plus-tree-split",
+      "title": "Database B+ Tree Node Split",
+      "course": "databases",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "linear-probing-hash",
+      "title": "Hash Table Linear Probing",
+      "course": "databases",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "title": "Longest Common Subsequence Grid",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "bankers-deadlock-safety",
+      "title": "Banker's Deadlock Safety Check",
+      "course": "operating-systems",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "min-heap-bubble-up",
+      "title": "Binary Min-Heap Insert",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "tcp-sliding-window",
+      "title": "TCP Sliding Window & ACKs",
+      "course": "networks",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "a-star-grid-path",
+      "title": "A* Heuristic Grid Pathfinder",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "kadane-max-subarray",
+      "title": "Kadane's Best Streak",
+      "course": "dynamic-programming",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "consistent-hashing-ring",
+      "title": "Consistent Hashing Server Ring",
+      "course": "databases",
+      "difficulty": "medium",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "tarjan-scc",
+      "title": "Tarjan's Strongly Connected Components",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "counting-sort-buckets",
+      "title": "Counting Sort Tally Buckets",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "dutch-national-flag",
+      "title": "Three-Color Partition (Dutch Flag)",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "cyk-grammar-parser",
+      "title": "CYK Context-Free Grammar Table",
+      "course": "theory",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    }
+  ]
+}
