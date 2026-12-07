@@ -35,7 +35,8 @@
       "course": "algorithms-dsa",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "coin-change-dp",
@@ -43,7 +44,8 @@
       "course": "dynamic-programming",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "edit-distance-grid",
@@ -51,7 +53,8 @@
       "course": "dynamic-programming",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "insertion-sort-cards",
