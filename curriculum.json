@@ -62,7 +62,8 @@
       "course": "algorithms-dsa",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "cpu-round-robin",
@@ -70,7 +71,8 @@
       "course": "operating-systems",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "kruskal-mst",
@@ -78,7 +80,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "sliding-window-max-sum",
