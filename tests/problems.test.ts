@@ -142,3 +142,83 @@ describe('Day 2 daily trio outputs', () => {
     });
   });
 });
+
+describe('51-animation catalog expansion outputs', () => {
+  const bySlug = new Map(PROBLEMS.map((p) => [p.slug, p]));
+
+  it('registers at least 60 total animations across all difficulties', () => {
+    expect(PROBLEMS.length).toBeGreaterThanOrEqual(60);
+    expect(PROBLEMS.filter((p) => p.difficulty === 'easy').length).toBeGreaterThanOrEqual(20);
+    expect(PROBLEMS.filter((p) => p.difficulty === 'medium').length).toBeGreaterThanOrEqual(20);
+    expect(PROBLEMS.filter((p) => p.difficulty === 'hard').length).toBeGreaterThanOrEqual(20);
+  });
+
+  const expectedPreset0Outputs: Record<string, unknown> = {
+    'sliding-window-max-sum': { maxSum: 17, startIndex: 2 },
+    'bfs-level-wave': { order: ['A', 'B', 'C', 'D', 'E', 'F'], distances: { A: 0, B: 1, C: 1, D: 2, E: 2, F: 3 } },
+    'tcp-three-way-handshake': { establishedAtMs: 60, clientNextSeq: 101, serverNextSeq: 301, retransmissions: 0 },
+    'bst-search-walk': { found: true, comparisons: 3, visited: [20, 10, 15] },
+    'dfa-string-matcher': { accepted: true, finalState: 'q2', trace: ['q0', 'q0', 'q1', 'q1', 'q2'] },
+    'linear-probing-hash': { slots: [14, 21, 7, 10, 17, null, null], totalProbes: 9 },
+    'min-heap-bubble-up': { heap: [4, 10, 6, 18, 22, 19, 14], swaps: 2 },
+    'kadane-max-subarray': { maxSum: 6, start: 3, end: 6 },
+    'counting-sort-buckets': { counts: [1, 1, 3, 0, 2, 1], sorted: [0, 1, 2, 2, 2, 4, 4, 5] },
+    'selection-sort-min': { sorted: [8, 10, 13, 14, 29, 37], swaps: 4, comparisons: 15 },
+    'bubble-sort-pass': [1, 2, 4, 5, 8],
+    'dfs-pre-order-walk': ['A', 'B', 'D', 'E', 'C', 'F', 'G'],
+    'stack-bracket-match': true,
+    'fifo-page-replacement': { faults: 7, hits: 1 },
+    'merge-two-sorted': [1, 2, 4, 5, 6, 7, 9],
+    'climbing-stairs-dp': 8,
+    'boyer-moore-majority': 2,
+    'jump-game-greedy': true,
+    'lru-page-replacement': { faults: 6, hits: 2, finalFrames: [3, 0, 4] },
+    'monotonic-stack-warm-days': [1, 1, 4, 2, 1, 1, 0, 0],
+    'quicksort-lomuto': [1, 3, 4, 5, 7, 8],
+    'gas-station-circuit': 3,
+    'longest-common-subsequence': { length: 3, subsequence: 'ATC' },
+    'tcp-sliding-window': { delivered: 6, retransmissions: 0, rounds: 2 },
+    'consistent-hashing-ring': { assignments: { K1: 'S1', K2: 'S2', K3: 'S4', K4: 'S1' }, movedKeys: 1 },
+    'dutch-national-flag': { sorted: [0, 0, 1, 1, 2, 2], swaps: 2 },
+    'merge-sort-split': { sorted: [3, 9, 27, 38, 43, 82], merges: 5 },
+    'sjf-cpu-scheduler': { order: ['P1', 'P4', 'P2', 'P3'], avgWait: 4, totalTime: 13 },
+    'trie-prefix-insert': { wordsInserted: 4, nodeCount: 9 },
+    'bipartite-two-color': { isBipartite: true, colorA: ['A', 'C', 'E'], colorB: ['B', 'D', 'F'] },
+    'longest-increasing-subseq': 4,
+    'house-robber-dp': 12,
+    'dns-recursive-lookup': { ip: '93.184.216.34', totalMs: 82, hops: 4 },
+    'heap-extract-min': { min: 3, heap: [5, 8, 9, 14, 10, 12] },
+    'topological-sort-kahn': { order: ['CS1', 'MTH', 'DS', 'ALG', 'OS', 'AI'], hasCycle: false },
+    'knapsack-01-table': { maxValue: 8, picked: ['Stove', 'Tent'] },
+    'huffman-coding-tree': { codes: { D: '00', C: '010', A: '0110', B: '0111', E: '1' }, totalBits: 169 },
+    'bellman-ford-relax': { distances: { S: 0, A: 2, B: 5, T: 4 }, hasNegativeCycle: false },
+    'b-plus-tree-split': { rootKeys: [50], height: 3, leafCount: 4 },
+    'bankers-deadlock-safety': { safe: true, sequence: ['P1', 'P3', 'P0', 'P2'] },
+    'a-star-grid-path': {
+      found: true,
+      cost: 10,
+      path: [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 4]],
+    },
+    'tarjan-scc': { sccs: [['F'], ['E', 'D'], ['C', 'B', 'A']] },
+    'cyk-grammar-parser': { accepted: true, rootSet: ['S'] },
+    'prim-mst-frontier': { totalWeight: 11, mstEdges: ['A-C', 'C-B', 'B-D', 'D-E'] },
+    'floyd-warshall-matrix': {
+      distances: [[0, 3, 5, 6], [5, 0, 2, 3], [3, 6, 0, 1], [2, 5, 7, 0]],
+      relaxations: 11,
+    },
+    'kmp-prefix-search': { lps: [0, 0, 1, 2, 0], matches: [5] },
+    'n-queens-backtrack': { solved: true, cols: [1, 3, 0, 2], backtracks: 4 },
+    'avl-tree-rotation': { root: 20, rotations: ['LL@30'], height: 2 },
+    'matrix-chain-dp': { minOps: 4500, parenthesization: '((M1 x M2) x M3)' },
+    'max-flow-edmonds-karp': { maxFlow: 14, augmentations: 2 },
+    'two-phase-locking-db': { committed: [1, 2], blockedOps: 1, deadlock: false },
+  };
+
+  it('produces exact deterministic outputs for all 51 new animations', () => {
+    for (const [slug, expected] of Object.entries(expectedPreset0Outputs)) {
+      const problem = bySlug.get(slug);
+      expect(problem, `Missing problem ${slug}`).toBeDefined();
+      expect(problem!.generate(problem!.presets[0].input).output, `Output mismatch for ${slug}`).toEqual(expected);
+    }
+  });
+});
