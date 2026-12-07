@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { PROBLEMS } from '../src/problems';
 import { twoSumSorted } from '../src/problems/easy/two-sum-sorted';
 import { binarySearchBounds } from '../src/problems/easy/binary-search-bounds';
+import { insertionSortCards } from '../src/problems/easy/insertion-sort-cards';
 import { intervalScheduling } from '../src/problems/medium/interval-scheduling';
 import { coinChangeDp } from '../src/problems/medium/coin-change-dp';
+import { cpuRoundRobin } from '../src/problems/medium/cpu-round-robin';
 import { dijkstraShortestPath } from '../src/problems/hard/dijkstra-shortest-path';
 import { editDistanceGrid } from '../src/problems/hard/edit-distance-grid';
+import { kruskalMst } from '../src/problems/hard/kruskal-mst';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -89,5 +92,53 @@ describe('Day 1 daily trio outputs', () => {
     expect(editDistanceGrid.generate(editDistanceGrid.presets[0].input).output).toBe(1);
     expect(editDistanceGrid.generate(editDistanceGrid.presets[1].input).output).toBe(2);
     expect(editDistanceGrid.generate(editDistanceGrid.presets[2].input).output).toBe(3);
+  });
+});
+
+describe('Day 2 daily trio outputs', () => {
+  it('sorts playing card arrays accurately in Insertion Sort', () => {
+    expect(insertionSortCards.generate(insertionSortCards.presets[0].input).output).toEqual([2, 3, 5, 7, 9]);
+    expect(insertionSortCards.generate(insertionSortCards.presets[1].input).output).toEqual([1, 3, 4, 6, 7, 8]);
+    expect(insertionSortCards.generate(insertionSortCards.presets[2].input).output).toEqual([2, 4, 6, 9]);
+  });
+
+  it('computes exact slices and completion times in OS Round-Robin CPU Scheduler', () => {
+    const q2 = cpuRoundRobin.generate(cpuRoundRobin.presets[0].input).output;
+    expect(q2.completionTimes).toEqual({ P1: 10, P2: 9, P3: 6 });
+    expect(q2.slices).toEqual([
+      { id: 'P1', start: 0, end: 2 },
+      { id: 'P2', start: 2, end: 4 },
+      { id: 'P3', start: 4, end: 6 },
+      { id: 'P1', start: 6, end: 8 },
+      { id: 'P2', start: 8, end: 9 },
+      { id: 'P1', start: 9, end: 10 },
+    ]);
+
+    expect(cpuRoundRobin.generate(cpuRoundRobin.presets[1].input).output.completionTimes).toEqual({
+      P1: 13,
+      P2: 5,
+      P3: 8,
+    });
+    expect(cpuRoundRobin.generate(cpuRoundRobin.presets[2].input).output.completionTimes).toEqual({
+      P1: 12,
+      P2: 8,
+      P3: 10,
+      P4: 15,
+    });
+  });
+
+  it("finds minimum spanning tree weights and bridges in Kruskal's MST", () => {
+    expect(kruskalMst.generate(kruskalMst.presets[0].input).output).toEqual({
+      totalWeight: 17,
+      edges: ['B-C', 'A-C', 'D-E', 'B-D', 'D-F'],
+    });
+    expect(kruskalMst.generate(kruskalMst.presets[1].input).output).toEqual({
+      totalWeight: 11,
+      edges: ['W-T', 'U-V', 'S-U', 'V-W'],
+    });
+    expect(kruskalMst.generate(kruskalMst.presets[2].input).output).toEqual({
+      totalWeight: 14,
+      edges: ['N2-Hub', 'N1-Hub', 'N1-N3', 'N3-N4'],
+    });
   });
 });
