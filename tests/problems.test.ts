@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { PROBLEMS } from '../src/problems';
 import { twoSumSorted } from '../src/problems/easy/two-sum-sorted';
+import { binarySearchBounds } from '../src/problems/easy/binary-search-bounds';
 import { intervalScheduling } from '../src/problems/medium/interval-scheduling';
+import { coinChangeDp } from '../src/problems/medium/coin-change-dp';
 import { dijkstraShortestPath } from '../src/problems/hard/dijkstra-shortest-path';
+import { editDistanceGrid } from '../src/problems/hard/edit-distance-grid';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -66,5 +69,25 @@ describe('Day 0 flagship algorithm outputs', () => {
       distance: 8,
       path: ['S', 'V', 'U', 'W', 'T'],
     });
+  });
+});
+
+describe('Day 1 daily trio outputs', () => {
+  it('finds exact indices or -1 in Binary Search Half-Cut', () => {
+    expect(binarySearchBounds.generate(binarySearchBounds.presets[0].input).output).toBe(5);
+    expect(binarySearchBounds.generate(binarySearchBounds.presets[1].input).output).toBe(0);
+    expect(binarySearchBounds.generate(binarySearchBounds.presets[2].input).output).toBe(-1);
+  });
+
+  it('computes minimum coin counts and avoids greedy traps in Coin Change DP', () => {
+    expect(coinChangeDp.generate(coinChangeDp.presets[0].input).output).toBe(2);
+    expect(coinChangeDp.generate(coinChangeDp.presets[1].input).output).toBe(2);
+    expect(coinChangeDp.generate(coinChangeDp.presets[2].input).output).toBe(-1);
+  });
+
+  it('computes exact Levenshtein distances in Edit Distance Grid', () => {
+    expect(editDistanceGrid.generate(editDistanceGrid.presets[0].input).output).toBe(1);
+    expect(editDistanceGrid.generate(editDistanceGrid.presets[1].input).output).toBe(2);
+    expect(editDistanceGrid.generate(editDistanceGrid.presets[2].input).output).toBe(3);
   });
 });
