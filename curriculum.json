@@ -89,7 +89,8 @@
       "course": "algorithms-dsa",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "jump-game-greedy",
@@ -97,7 +98,8 @@
       "course": "greedy",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "topological-sort-kahn",
@@ -105,7 +107,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "bfs-level-wave",
@@ -113,7 +116,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "lru-page-replacement",
@@ -121,7 +125,8 @@
       "course": "operating-systems",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "knapsack-01-table",
@@ -129,7 +134,8 @@
       "course": "dynamic-programming",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "tcp-three-way-handshake",
@@ -137,7 +143,8 @@
       "course": "networks",
       "difficulty": "easy",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "monotonic-stack-warm-days",
@@ -145,7 +152,8 @@
       "course": "algorithms-dsa",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "huffman-coding-tree",
@@ -153,7 +161,8 @@
       "course": "greedy",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "bst-search-walk",
@@ -161,7 +170,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "quicksort-lomuto",
@@ -169,7 +179,8 @@
       "course": "algorithms-dsa",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "bellman-ford-relax",
@@ -177,7 +188,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "dfa-string-matcher",
@@ -185,7 +197,8 @@
       "course": "theory",
       "difficulty": "easy",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "gas-station-circuit",
@@ -193,7 +206,8 @@
       "course": "greedy",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "b-plus-tree-split",
@@ -201,7 +215,8 @@
       "course": "databases",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "linear-probing-hash",
@@ -209,7 +224,8 @@
       "course": "databases",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "longest-common-subsequence",
@@ -217,7 +233,8 @@
       "course": "dynamic-programming",
       "difficulty": "medium",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "bankers-deadlock-safety",
@@ -225,7 +242,8 @@
       "course": "operating-systems",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "min-heap-bubble-up",
@@ -233,7 +251,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "tcp-sliding-window",
@@ -241,7 +260,8 @@
       "course": "networks",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "a-star-grid-path",
@@ -249,7 +269,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "kadane-max-subarray",
@@ -257,7 +278,8 @@
       "course": "dynamic-programming",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "consistent-hashing-ring",
@@ -265,7 +287,8 @@
       "course": "databases",
       "difficulty": "medium",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "tarjan-scc",
@@ -273,7 +296,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "counting-sort-buckets",
@@ -281,7 +305,8 @@
       "course": "algorithms-dsa",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "dutch-national-flag",
@@ -289,7 +314,8 @@
       "course": "algorithms-dsa",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
     },
     {
       "slug": "cyk-grammar-parser",
@@ -297,7 +323,224 @@
       "course": "theory",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "selection-sort-min",
+      "title": "Selection Sort Minimum Swap",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "bubble-sort-pass",
+      "title": "Bubble Sort Adjacent Passes",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "dfs-pre-order-walk",
+      "title": "Depth-First Search Pre-Order",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "stack-bracket-match",
+      "title": "Balanced Brackets Stack",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "fifo-page-replacement",
+      "title": "OS FIFO Page Replacement",
+      "course": "operating-systems",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "merge-two-sorted",
+      "title": "Merge Two Sorted Lists",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "climbing-stairs-dp",
+      "title": "Climbing Stairs DP Table",
+      "course": "dynamic-programming",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "boyer-moore-majority",
+      "title": "Boyer-Moore Majority Vote",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "merge-sort-split",
+      "title": "Merge Sort Divide & Conquer",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "sjf-cpu-scheduler",
+      "title": "OS Shortest-Job-First Scheduler",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "trie-prefix-insert",
+      "title": "Prefix Trie Word Insert",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "bipartite-two-color",
+      "title": "Bipartite Graph Two-Coloring",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "longest-increasing-subseq",
+      "title": "Longest Increasing Subsequence",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "house-robber-dp",
+      "title": "House Robber Adjacent Skip",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "dns-recursive-lookup",
+      "title": "DNS Recursive Resolution",
+      "course": "networks",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "heap-extract-min",
+      "title": "Binary Min-Heap Extract-Min",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "prim-mst-frontier",
+      "title": "Prim's Minimum Spanning Tree",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "floyd-warshall-matrix",
+      "title": "Floyd-Warshall All-Pairs Paths",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "kmp-prefix-search",
+      "title": "KMP Pattern Matching",
+      "course": "theory",
+      "difficulty": "hard",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "n-queens-backtrack",
+      "title": "N-Queens Backtracking Board",
+      "course": "algorithms-dsa",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "avl-tree-rotation",
+      "title": "AVL Tree Balance Rotation",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "matrix-chain-dp",
+      "title": "Matrix Chain Multiplication DP",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "max-flow-edmonds-karp",
+      "title": "Edmonds-Karp Max Flow",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "two-phase-locking-db",
+      "title": "Database Two-Phase Locking",
+      "course": "databases",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-07"
     }
   ]
 }

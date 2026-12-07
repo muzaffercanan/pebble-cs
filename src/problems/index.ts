@@ -2,22 +2,124 @@ import type { ProblemDefinition } from '../engine/types';
 import { twoSumSorted } from './easy/two-sum-sorted';
 import { binarySearchBounds } from './easy/binary-search-bounds';
 import { insertionSortCards } from './easy/insertion-sort-cards';
+import { slidingWindowMaxSum } from './easy/sliding-window-max-sum';
+import { bfsLevelWave } from './easy/bfs-level-wave';
+import { tcpThreeWayHandshake } from './easy/tcp-three-way-handshake';
+import { bstSearchWalk } from './easy/bst-search-walk';
+import { dfaStringMatcher } from './easy/dfa-string-matcher';
+import { linearProbingHash } from './easy/linear-probing-hash';
+import { minHeapBubbleUp } from './easy/min-heap-bubble-up';
+import { kadaneMaxSubarray } from './easy/kadane-max-subarray';
+import { countingSortBuckets } from './easy/counting-sort-buckets';
+import { selectionSortMin } from './easy/selection-sort-min';
+import { bubbleSortPass } from './easy/bubble-sort-pass';
+import { dfsPreOrderWalk } from './easy/dfs-pre-order-walk';
+import { stackBracketMatch } from './easy/stack-bracket-match';
+import { fifoPageReplacement } from './easy/fifo-page-replacement';
+import { mergeTwoSorted } from './easy/merge-two-sorted';
+import { climbingStairsDp } from './easy/climbing-stairs-dp';
+import { boyerMooreMajority } from './easy/boyer-moore-majority';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
+import { jumpGameGreedy } from './medium/jump-game-greedy';
+import { lruPageReplacement } from './medium/lru-page-replacement';
+import { monotonicStackWarmDays } from './medium/monotonic-stack-warm-days';
+import { quicksortLomuto } from './medium/quicksort-lomuto';
+import { gasStationCircuit } from './medium/gas-station-circuit';
+import { longestCommonSubsequence } from './medium/longest-common-subsequence';
+import { tcpSlidingWindow } from './medium/tcp-sliding-window';
+import { consistentHashingRing } from './medium/consistent-hashing-ring';
+import { dutchNationalFlag } from './medium/dutch-national-flag';
+import { mergeSortSplit } from './medium/merge-sort-split';
+import { sjfCpuScheduler } from './medium/sjf-cpu-scheduler';
+import { triePrefixInsert } from './medium/trie-prefix-insert';
+import { bipartiteTwoColor } from './medium/bipartite-two-color';
+import { longestIncreasingSubseq } from './medium/longest-increasing-subseq';
+import { houseRobberDp } from './medium/house-robber-dp';
+import { dnsRecursiveLookup } from './medium/dns-recursive-lookup';
+import { heapExtractMin } from './medium/heap-extract-min';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
+import { topologicalSortKahn } from './hard/topological-sort-kahn';
+import { knapsack01Table } from './hard/knapsack-01-table';
+import { huffmanCodingTree } from './hard/huffman-coding-tree';
+import { bellmanFordRelax } from './hard/bellman-ford-relax';
+import { bPlusTreeSplit } from './hard/b-plus-tree-split';
+import { bankersDeadlockSafety } from './hard/bankers-deadlock-safety';
+import { aStarGridPath } from './hard/a-star-grid-path';
+import { tarjanScc } from './hard/tarjan-scc';
+import { cykGrammarParser } from './hard/cyk-grammar-parser';
+import { primMstFrontier } from './hard/prim-mst-frontier';
+import { floydWarshallMatrix } from './hard/floyd-warshall-matrix';
+import { kmpPrefixSearch } from './hard/kmp-prefix-search';
+import { nQueensBacktrack } from './hard/n-queens-backtrack';
+import { avlTreeRotation } from './hard/avl-tree-rotation';
+import { matrixChainDp } from './hard/matrix-chain-dp';
+import { maxFlowEdmondsKarp } from './hard/max-flow-edmonds-karp';
+import { twoPhaseLockingDb } from './hard/two-phase-locking-db';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
   twoSumSorted,
   binarySearchBounds,
   insertionSortCards,
+  slidingWindowMaxSum,
+  bfsLevelWave,
+  tcpThreeWayHandshake,
+  bstSearchWalk,
+  dfaStringMatcher,
+  linearProbingHash,
+  minHeapBubbleUp,
+  kadaneMaxSubarray,
+  countingSortBuckets,
+  selectionSortMin,
+  bubbleSortPass,
+  dfsPreOrderWalk,
+  stackBracketMatch,
+  fifoPageReplacement,
+  mergeTwoSorted,
+  climbingStairsDp,
+  boyerMooreMajority,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
+  jumpGameGreedy,
+  lruPageReplacement,
+  monotonicStackWarmDays,
+  quicksortLomuto,
+  gasStationCircuit,
+  longestCommonSubsequence,
+  tcpSlidingWindow,
+  consistentHashingRing,
+  dutchNationalFlag,
+  mergeSortSplit,
+  sjfCpuScheduler,
+  triePrefixInsert,
+  bipartiteTwoColor,
+  longestIncreasingSubseq,
+  houseRobberDp,
+  dnsRecursiveLookup,
+  heapExtractMin,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
+  topologicalSortKahn,
+  knapsack01Table,
+  huffmanCodingTree,
+  bellmanFordRelax,
+  bPlusTreeSplit,
+  bankersDeadlockSafety,
+  aStarGridPath,
+  tarjanScc,
+  cykGrammarParser,
+  primMstFrontier,
+  floydWarshallMatrix,
+  kmpPrefixSearch,
+  nQueensBacktrack,
+  avlTreeRotation,
+  matrixChainDp,
+  maxFlowEdmondsKarp,
+  twoPhaseLockingDb,
 ];
