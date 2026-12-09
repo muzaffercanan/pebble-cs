@@ -2,6 +2,7 @@ import type {
   AnimationStep,
   GraphEdgeState,
   GraphNodeState,
+  GraphScene,
   ProblemDefinition,
 } from '../../engine/types';
 
@@ -117,10 +118,10 @@ export const kosarajuTwoPassScc: ProblemDefinition<
       activeEdge?: [string, string];
       edgeMode?: GraphEdgeState;
       done?: boolean;
-    }) => {
+    }): GraphScene => {
       const { reversed, current, activeComp, activeEdge, edgeMode, done } = opts;
       return {
-        kind: 'graph' as const,
+        kind: 'graph',
         nodes: nodes.map((n) => {
           const comp = sccOf.get(n.id);
           let state: GraphNodeState = 'unvisited';
