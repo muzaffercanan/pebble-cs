@@ -9,6 +9,9 @@ import { cpuRoundRobin } from '../src/problems/medium/cpu-round-robin';
 import { dijkstraShortestPath } from '../src/problems/hard/dijkstra-shortest-path';
 import { editDistanceGrid } from '../src/problems/hard/edit-distance-grid';
 import { kruskalMst } from '../src/problems/hard/kruskal-mst';
+import { moveZeroesTwoPointer } from '../src/problems/easy/move-zeroes-two-pointer';
+import { uniquePathsGrid } from '../src/problems/medium/unique-paths-grid';
+import { kosarajuTwoPassScc } from '../src/problems/hard/kosaraju-two-pass-scc';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -220,5 +223,40 @@ describe('51-animation catalog expansion outputs', () => {
       expect(problem, `Missing problem ${slug}`).toBeDefined();
       expect(problem!.generate(problem!.presets[0].input).output, `Output mismatch for ${slug}`).toEqual(expected);
     }
+  });
+});
+
+describe('2026-12-09 daily trio outputs', () => {
+  it('packs non-zero tiles left with minimal swaps in Move Zeroes In-Place', () => {
+    expect(moveZeroesTwoPointer.generate(moveZeroesTwoPointer.presets[0].input).output).toEqual({
+      nums: [3, 1, 5, 2, 0, 0, 0],
+      swaps: 4,
+    });
+    expect(moveZeroesTwoPointer.generate(moveZeroesTwoPointer.presets[1].input).output).toEqual({
+      nums: [4, 2, 7, 0, 0],
+      swaps: 1,
+    });
+    expect(moveZeroesTwoPointer.generate(moveZeroesTwoPointer.presets[2].input).output).toEqual({
+      nums: [0, 0, 0, 0],
+      swaps: 0,
+    });
+  });
+
+  it('counts valid paths around pillars in Unique Paths Obstacle Grid', () => {
+    expect(uniquePathsGrid.generate(uniquePathsGrid.presets[0].input).output).toBe(4);
+    expect(uniquePathsGrid.generate(uniquePathsGrid.presets[1].input).output).toBe(2);
+    expect(uniquePathsGrid.generate(uniquePathsGrid.presets[2].input).output).toBe(6);
+  });
+
+  it("extracts exact strongly connected components in Kosaraju's Two-Pass SCC", () => {
+    expect(kosarajuTwoPassScc.generate(kosarajuTwoPassScc.presets[0].input).output).toEqual({
+      sccs: [['A', 'C', 'B'], ['D', 'E'], ['F']],
+    });
+    expect(kosarajuTwoPassScc.generate(kosarajuTwoPassScc.presets[1].input).output).toEqual({
+      sccs: [['S', 'V', 'W', 'U'], ['T']],
+    });
+    expect(kosarajuTwoPassScc.generate(kosarajuTwoPassScc.presets[2].input).output).toEqual({
+      sccs: [['A', 'B'], ['C'], ['D', 'F', 'E']],
+    });
   });
 });
