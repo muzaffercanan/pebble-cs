@@ -541,6 +541,153 @@
       "stageKind": "lane",
       "status": "done",
       "completedOn": "2026-12-07"
+    },
+    {
+      "slug": "move-zeroes-two-pointer",
+      "title": "Move Zeroes In-Place",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "done",
+      "completedOn": "2026-12-09"
+    },
+    {
+      "slug": "invert-binary-tree",
+      "title": "Invert Binary Tree Mirror",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "cycle-detect-floyd",
+      "title": "Tortoise & Hare Cycle Check",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "radix-sort-digits",
+      "title": "Radix Sort Digit Passes",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "arp-address-lookup",
+      "title": "ARP Request & Reply Broadcast",
+      "course": "networks",
+      "difficulty": "easy",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "clock-page-replacement",
+      "title": "OS Clock (Second-Chance) Paging",
+      "course": "operating-systems",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "unique-paths-grid",
+      "title": "Unique Paths Obstacle Grid",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "done",
+      "completedOn": "2026-12-09"
+    },
+    {
+      "slug": "rabin-karp-rolling-hash",
+      "title": "Rabin-Karp Rolling Hash",
+      "course": "theory",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "course-schedule-cycle",
+      "title": "DFS Cycle Check (3-Color)",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "lca-binary-tree",
+      "title": "Lowest Common Ancestor Walk",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "disk-scan-elevator",
+      "title": "OS SCAN Elevator Disk Arm",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "fraction-knapsack-greedy",
+      "title": "Fractional Knapsack Value Ratio",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "kosaraju-two-pass-scc",
+      "title": "Kosaraju's Two-Pass SCC",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-09"
+    },
+    {
+      "slug": "sudoku-backtrack-grid",
+      "title": "Sudoku Constraint Backtracker",
+      "course": "algorithms-dsa",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "red-black-insert-fix",
+      "title": "Red-Black Tree Insert Fixup",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "raft-leader-election",
+      "title": "Raft Leader Election Timeline",
+      "course": "networks",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "subset-sum-dp-grid",
+      "title": "Subset Sum Boolean Table",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "regex-nfa-thompson",
+      "title": "NFA Epsilon-Closure Walk",
+      "course": "theory",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
     }
   ]
 }
