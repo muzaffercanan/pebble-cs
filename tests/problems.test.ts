@@ -12,6 +12,9 @@ import { kruskalMst } from '../src/problems/hard/kruskal-mst';
 import { moveZeroesTwoPointer } from '../src/problems/easy/move-zeroes-two-pointer';
 import { uniquePathsGrid } from '../src/problems/medium/unique-paths-grid';
 import { kosarajuTwoPassScc } from '../src/problems/hard/kosaraju-two-pass-scc';
+import { invertBinaryTree } from '../src/problems/easy/invert-binary-tree';
+import { rabinKarpRollingHash } from '../src/problems/medium/rabin-karp-rolling-hash';
+import { sudokuBacktrackGrid } from '../src/problems/hard/sudoku-backtrack-grid';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -257,6 +260,77 @@ describe('2026-12-09 daily trio outputs', () => {
     });
     expect(kosarajuTwoPassScc.generate(kosarajuTwoPassScc.presets[2].input).output).toEqual({
       sccs: [['A', 'B'], ['C'], ['D', 'F', 'E']],
+    });
+  });
+});
+
+describe('2026-12-10 daily trio outputs', () => {
+  it('mirrors trees level-by-level in Invert Binary Tree Mirror', () => {
+    expect(invertBinaryTree.generate(invertBinaryTree.presets[0].input).output).toEqual({
+      inOrder: ['9', '7', '6', '4', '3', '2', '1'],
+      levelOrder: ['4', '7', '2', '9', '6', '3', '1'],
+      swaps: 3,
+    });
+    expect(invertBinaryTree.generate(invertBinaryTree.presets[1].input).output).toEqual({
+      inOrder: ['F', 'C', 'A', 'E', 'B', 'D'],
+      levelOrder: ['A', 'C', 'B', 'F', 'E', 'D'],
+      swaps: 3,
+    });
+    expect(invertBinaryTree.generate(invertBinaryTree.presets[2].input).output).toEqual({
+      inOrder: ['10', '8', '6', '5'],
+      levelOrder: ['10', '5', '8', '6'],
+      swaps: 3,
+    });
+  });
+
+  it('tracks matches and spurious hash collisions in Rabin-Karp Rolling Hash', () => {
+    expect(rabinKarpRollingHash.generate(rabinKarpRollingHash.presets[0].input).output).toEqual({
+      patternHash: 6,
+      matches: [5],
+      spuriousHits: 1,
+    });
+    expect(rabinKarpRollingHash.generate(rabinKarpRollingHash.presets[1].input).output).toEqual({
+      patternHash: 4,
+      matches: [0, 2, 4],
+      spuriousHits: 2,
+    });
+    expect(rabinKarpRollingHash.generate(rabinKarpRollingHash.presets[2].input).output).toEqual({
+      patternHash: 2,
+      matches: [],
+      spuriousHits: 0,
+    });
+  });
+
+  it('solves or proves conflict in Sudoku Constraint Backtracker', () => {
+    expect(sudokuBacktrackGrid.generate(sudokuBacktrackGrid.presets[0].input).output).toEqual({
+      solved: true,
+      board: [
+        [2, 4, 1, 3],
+        [1, 3, 2, 4],
+        [3, 1, 4, 2],
+        [4, 2, 3, 1],
+      ],
+      backtracks: 3,
+    });
+    expect(sudokuBacktrackGrid.generate(sudokuBacktrackGrid.presets[1].input).output).toEqual({
+      solved: true,
+      board: [
+        [1, 3, 4, 2],
+        [4, 2, 1, 3],
+        [2, 4, 3, 1],
+        [3, 1, 2, 4],
+      ],
+      backtracks: 0,
+    });
+    expect(sudokuBacktrackGrid.generate(sudokuBacktrackGrid.presets[2].input).output).toEqual({
+      solved: false,
+      board: [
+        [0, 2, 3, 0],
+        [3, 0, 0, 2],
+        [2, 0, 0, 1],
+        [0, 3, 2, 0],
+      ],
+      backtracks: 5,
     });
   });
 });
