@@ -557,7 +557,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-10"
     },
     {
       "slug": "cycle-detect-floyd",
@@ -606,7 +607,8 @@
       "course": "theory",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-10"
     },
     {
       "slug": "course-schedule-cycle",
@@ -655,7 +657,8 @@
       "course": "algorithms-dsa",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-10"
     },
     {
       "slug": "red-black-insert-fix",
