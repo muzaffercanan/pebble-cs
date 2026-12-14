@@ -566,7 +566,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "radix-sort-digits",
@@ -616,7 +617,8 @@
       "course": "graphs-trees",
       "difficulty": "medium",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "lca-binary-tree",
@@ -666,7 +668,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "raft-leader-election",
