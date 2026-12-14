@@ -5,6 +5,7 @@ import type {
   GraphEdgeView,
   GraphNodeState,
   GraphNodeView,
+  GraphScene,
   ProblemDefinition,
 } from '../../engine/types';
 
@@ -110,7 +111,7 @@ export const cycleDetectFloyd: ProblemDefinition<FloydInput, FloydOutput> = {
       activeEdges?: [string, string][];
       entryNode?: string | null;
       auxTone?: AuxItem['tone'];
-    }) => {
+    }): GraphScene => {
       const { slow, fast, phase, rounds, activeEdges = [], entryNode, auxTone = 'default' } = opts;
       const activeSet = new Set(activeEdges.map(([u, v]) => `${u}->${v}`));
 
@@ -172,9 +173,9 @@ export const cycleDetectFloyd: ProblemDefinition<FloydInput, FloydOutput> = {
     let meetingNode: string | null = null;
 
     while (fast !== null && nextOf.get(fast) !== null) {
-      const fastMid = nextOf.get(fast) ?? null;
-      const nextFast = fastMid ? (nextOf.get(fastMid) ?? null) : null;
-      const nextSlow = slow ? (nextOf.get(slow) ?? null) : null;
+      const fastMid: string | null = nextOf.get(fast) ?? null;
+      const nextFast: string | null = fastMid ? (nextOf.get(fastMid) ?? null) : null;
+      const nextSlow: string | null = slow ? (nextOf.get(slow) ?? null) : null;
 
       const traversed: [string, string][] = [];
       if (slow && nextSlow) traversed.push([slow, nextSlow]);
@@ -255,8 +256,8 @@ export const cycleDetectFloyd: ProblemDefinition<FloydInput, FloydOutput> = {
     });
 
     while (slow !== fast) {
-      const nextSlow = slow ? (nextOf.get(slow) ?? null) : null;
-      const nextFast = fast ? (nextOf.get(fast) ?? null) : null;
+      const nextSlow: string | null = slow ? (nextOf.get(slow) ?? null) : null;
+      const nextFast: string | null = fast ? (nextOf.get(fast) ?? null) : null;
       const activeEdges: [string, string][] = [];
       if (slow && nextSlow) activeEdges.push([slow, nextSlow]);
       if (fast && nextFast) activeEdges.push([fast, nextFast]);
