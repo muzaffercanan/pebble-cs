@@ -575,7 +575,8 @@
       "course": "algorithms-dsa",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "arp-address-lookup",
@@ -626,7 +627,8 @@
       "course": "graphs-trees",
       "difficulty": "medium",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "disk-scan-elevator",
@@ -677,7 +679,8 @@
       "course": "networks",
       "difficulty": "hard",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-14"
     },
     {
       "slug": "subset-sum-dp-grid",
