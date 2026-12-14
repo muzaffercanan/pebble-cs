@@ -18,6 +18,9 @@ import { sudokuBacktrackGrid } from '../src/problems/hard/sudoku-backtrack-grid'
 import { cycleDetectFloyd } from '../src/problems/easy/cycle-detect-floyd';
 import { courseScheduleCycle } from '../src/problems/medium/course-schedule-cycle';
 import { redBlackInsertFix } from '../src/problems/hard/red-black-insert-fix';
+import { radixSortDigits } from '../src/problems/easy/radix-sort-digits';
+import { lcaBinaryTree } from '../src/problems/medium/lca-binary-tree';
+import { raftLeaderElection } from '../src/problems/hard/raft-leader-election';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -399,6 +402,78 @@ describe('2026-12-14 daily trio outputs', () => {
       blackHeight: 2,
       fixes: ['RotL@1', 'Recolor@2', 'RotL@3', 'Recolor@4', 'RotL@5'],
       levelColors: ['2:B', '1:B', '4:R', '3:B', '6:B', '5:R', '7:R'],
+    });
+  });
+});
+
+describe('Radix Sort, LCA, and Raft Election daily trio outputs', () => {
+  it('preserves lower-digit tie order across every pass in Radix Sort Digit Passes', () => {
+    expect(radixSortDigits.generate(radixSortDigits.presets[0].input).output).toEqual({
+      sorted: [2, 45, 75, 90, 170, 802],
+      passes: 3,
+      passSnapshots: [
+        [170, 90, 2, 802, 45, 75],
+        [2, 802, 45, 170, 75, 90],
+        [2, 45, 75, 90, 170, 802],
+      ],
+    });
+    expect(radixSortDigits.generate(radixSortDigits.presets[1].input).output).toEqual({
+      sorted: [13, 18, 28, 33, 48, 53],
+      passes: 2,
+      passSnapshots: [
+        [53, 13, 33, 28, 48, 18],
+        [13, 18, 28, 33, 48, 53],
+      ],
+    });
+    expect(radixSortDigits.generate(radixSortDigits.presets[2].input).output).toEqual({
+      sorted: [15, 25, 35, 45],
+      passes: 2,
+      passSnapshots: [
+        [45, 15, 35, 25],
+        [15, 25, 35, 45],
+      ],
+    });
+  });
+
+  it('finds split-branch and direct-ancestor LCAs in Lowest Common Ancestor Walk', () => {
+    expect(lcaBinaryTree.generate(lcaBinaryTree.presets[0].input).output).toEqual({
+      lca: '5',
+      visitedOrder: ['3', '5', '6', '2', '7', '4', '1', '0', '8'],
+      calls: 9,
+    });
+    expect(lcaBinaryTree.generate(lcaBinaryTree.presets[1].input).output).toEqual({
+      lca: '5',
+      visitedOrder: ['10', '5', '15', '12', '20'],
+      calls: 5,
+    });
+    expect(lcaBinaryTree.generate(lcaBinaryTree.presets[2].input).output).toEqual({
+      lca: '8',
+      visitedOrder: ['8', '4', '2', '6', '12', '10', '14'],
+      calls: 7,
+    });
+  });
+
+  it('elects a single up-to-date leader across failover, split vote, and stale-log cases in Raft', () => {
+    expect(raftLeaderElection.generate(raftLeaderElection.presets[0].input).output).toEqual({
+      leader: 'S2',
+      term: 2,
+      votesReceived: 2,
+      splitVotes: 0,
+      rejectedVotes: 0,
+    });
+    expect(raftLeaderElection.generate(raftLeaderElection.presets[1].input).output).toEqual({
+      leader: 'S2',
+      term: 3,
+      votesReceived: 3,
+      splitVotes: 1,
+      rejectedVotes: 4,
+    });
+    expect(raftLeaderElection.generate(raftLeaderElection.presets[2].input).output).toEqual({
+      leader: 'S2',
+      term: 3,
+      votesReceived: 2,
+      splitVotes: 0,
+      rejectedVotes: 2,
     });
   });
 });
