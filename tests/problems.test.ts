@@ -15,6 +15,9 @@ import { kosarajuTwoPassScc } from '../src/problems/hard/kosaraju-two-pass-scc';
 import { invertBinaryTree } from '../src/problems/easy/invert-binary-tree';
 import { rabinKarpRollingHash } from '../src/problems/medium/rabin-karp-rolling-hash';
 import { sudokuBacktrackGrid } from '../src/problems/hard/sudoku-backtrack-grid';
+import { cycleDetectFloyd } from '../src/problems/easy/cycle-detect-floyd';
+import { courseScheduleCycle } from '../src/problems/medium/course-schedule-cycle';
+import { redBlackInsertFix } from '../src/problems/hard/red-black-insert-fix';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -331,6 +334,71 @@ describe('2026-12-10 daily trio outputs', () => {
         [0, 3, 2, 0],
       ],
       backtracks: 5,
+    });
+  });
+});
+
+describe('2026-12-14 daily trio outputs', () => {
+  it("detects loops and cycle entry nodes in Tortoise & Hare Cycle Check", () => {
+    expect(cycleDetectFloyd.generate(cycleDetectFloyd.presets[0].input).output).toEqual({
+      hasCycle: true,
+      meetingNode: 'N5',
+      entryNode: 'N3',
+      rounds: 6,
+    });
+    expect(cycleDetectFloyd.generate(cycleDetectFloyd.presets[1].input).output).toEqual({
+      hasCycle: false,
+      meetingNode: null,
+      entryNode: null,
+      rounds: 2,
+    });
+    expect(cycleDetectFloyd.generate(cycleDetectFloyd.presets[2].input).output).toEqual({
+      hasCycle: true,
+      meetingNode: 'P1',
+      entryNode: 'P1',
+      rounds: 4,
+    });
+  });
+
+  it('distinguishes safe DAGs from Gray back-edge cycles in DFS Cycle Check (3-Color)', () => {
+    expect(courseScheduleCycle.generate(courseScheduleCycle.presets[0].input).output).toEqual({
+      canFinish: true,
+      hasCycle: false,
+      cycleEdge: null,
+      order: ['MTH', 'CS1', 'DS', 'OS', 'ALG', 'ML'],
+    });
+    expect(courseScheduleCycle.generate(courseScheduleCycle.presets[1].input).output).toEqual({
+      canFinish: false,
+      hasCycle: true,
+      cycleEdge: ['C5', 'C2'],
+      order: [],
+    });
+    expect(courseScheduleCycle.generate(courseScheduleCycle.presets[2].input).output).toEqual({
+      canFinish: false,
+      hasCycle: true,
+      cycleEdge: ['E', 'C'],
+      order: [],
+    });
+  });
+
+  it('maintains Red-Black invariants across recolors and rotations', () => {
+    expect(redBlackInsertFix.generate(redBlackInsertFix.presets[0].input).output).toEqual({
+      root: 20,
+      blackHeight: 2,
+      fixes: ['RotL@10', 'Recolor@20', 'RotL@10'],
+      levelColors: ['20:B', '15:B', '30:B', '10:R', '17:R'],
+    });
+    expect(redBlackInsertFix.generate(redBlackInsertFix.presets[1].input).output).toEqual({
+      root: 20,
+      blackHeight: 2,
+      fixes: ['LR@10', 'RotR@30', 'Recolor@20', 'RL@40', 'RotL@30'],
+      levelColors: ['20:B', '10:B', '35:B', '30:R', '40:R'],
+    });
+    expect(redBlackInsertFix.generate(redBlackInsertFix.presets[2].input).output).toEqual({
+      root: 2,
+      blackHeight: 2,
+      fixes: ['RotL@1', 'Recolor@2', 'RotL@3', 'Recolor@4', 'RotL@5'],
+      levelColors: ['2:B', '1:B', '4:R', '3:B', '6:B', '5:R', '7:R'],
     });
   });
 });
