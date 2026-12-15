@@ -21,6 +21,9 @@ import { redBlackInsertFix } from '../src/problems/hard/red-black-insert-fix';
 import { radixSortDigits } from '../src/problems/easy/radix-sort-digits';
 import { lcaBinaryTree } from '../src/problems/medium/lca-binary-tree';
 import { raftLeaderElection } from '../src/problems/hard/raft-leader-election';
+import { arpAddressLookup } from '../src/problems/easy/arp-address-lookup';
+import { diskScanElevator } from '../src/problems/medium/disk-scan-elevator';
+import { subsetSumDpGrid } from '../src/problems/hard/subset-sum-dp-grid';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -474,6 +477,62 @@ describe('Radix Sort, LCA, and Raft Election daily trio outputs', () => {
       votesReceived: 2,
       splitVotes: 0,
       rejectedVotes: 2,
+    });
+  });
+});
+
+describe('2026-12-15 daily trio outputs', () => {
+  it('handles LAN broadcast, warm cache hits, and timeouts in ARP Request & Reply Broadcast', () => {
+    expect(arpAddressLookup.generate(arpAddressLookup.presets[0].input).output).toEqual({
+      resolvedMac: 'DD:04',
+      cacheHit: false,
+      broadcasts: 1,
+      totalMs: 25,
+    });
+    expect(arpAddressLookup.generate(arpAddressLookup.presets[1].input).output).toEqual({
+      resolvedMac: 'BB:02',
+      cacheHit: true,
+      broadcasts: 0,
+      totalMs: 14,
+    });
+    expect(arpAddressLookup.generate(arpAddressLookup.presets[2].input).output).toEqual({
+      resolvedMac: null,
+      cacheHit: false,
+      broadcasts: 1,
+      totalMs: 23,
+    });
+  });
+
+  it('sweeps cylinders and reverses at disk boundaries in OS SCAN Elevator Disk Arm', () => {
+    expect(diskScanElevator.generate(diskScanElevator.presets[0].input).output).toEqual({
+      order: [90, 130, 175, 45, 20],
+      totalSeek: 323,
+      reverseTrack: 199,
+    });
+    expect(diskScanElevator.generate(diskScanElevator.presets[1].input).output).toEqual({
+      order: [95, 65, 25, 155, 185],
+      totalSeek: 305,
+      reverseTrack: 0,
+    });
+    expect(diskScanElevator.generate(diskScanElevator.presets[2].input).output).toEqual({
+      order: [140, 199, 50, 15],
+      totalSeek: 283,
+      reverseTrack: 199,
+    });
+  });
+
+  it('decides reachability and recovers exact subsets in Subset Sum Boolean Table', () => {
+    expect(subsetSumDpGrid.generate(subsetSumDpGrid.presets[0].input).output).toEqual({
+      possible: true,
+      subset: [3, 4],
+    });
+    expect(subsetSumDpGrid.generate(subsetSumDpGrid.presets[1].input).output).toEqual({
+      possible: false,
+      subset: [],
+    });
+    expect(subsetSumDpGrid.generate(subsetSumDpGrid.presets[2].input).output).toEqual({
+      possible: true,
+      subset: [4, 5],
     });
   });
 });
