@@ -23,6 +23,7 @@ import { moveZeroesTwoPointer } from './easy/move-zeroes-two-pointer';
 import { invertBinaryTree } from './easy/invert-binary-tree';
 import { cycleDetectFloyd } from './easy/cycle-detect-floyd';
 import { radixSortDigits } from './easy/radix-sort-digits';
+import { arpAddressLookup } from './easy/arp-address-lookup';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -47,6 +48,7 @@ import { uniquePathsGrid } from './medium/unique-paths-grid';
 import { rabinKarpRollingHash } from './medium/rabin-karp-rolling-hash';
 import { courseScheduleCycle } from './medium/course-schedule-cycle';
 import { lcaBinaryTree } from './medium/lca-binary-tree';
+import { diskScanElevator } from './medium/disk-scan-elevator';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -71,6 +73,7 @@ import { kosarajuTwoPassScc } from './hard/kosaraju-two-pass-scc';
 import { sudokuBacktrackGrid } from './hard/sudoku-backtrack-grid';
 import { redBlackInsertFix } from './hard/red-black-insert-fix';
 import { raftLeaderElection } from './hard/raft-leader-election';
+import { subsetSumDpGrid } from './hard/subset-sum-dp-grid';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -98,6 +101,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   invertBinaryTree,
   cycleDetectFloyd,
   radixSortDigits,
+  arpAddressLookup,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -122,6 +126,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   rabinKarpRollingHash,
   courseScheduleCycle,
   lcaBinaryTree,
+  diskScanElevator,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -146,4 +151,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   sudokuBacktrackGrid,
   redBlackInsertFix,
   raftLeaderElection,
+  subsetSumDpGrid,
 ];

@@ -584,7 +584,8 @@
       "course": "networks",
       "difficulty": "easy",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-15"
     },
     {
       "slug": "clock-page-replacement",
@@ -636,7 +637,8 @@
       "course": "operating-systems",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-15"
     },
     {
       "slug": "fraction-knapsack-greedy",
@@ -688,7 +690,8 @@
       "course": "dynamic-programming",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-15"
     },
     {
       "slug": "regex-nfa-thompson",
