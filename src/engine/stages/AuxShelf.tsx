@@ -9,9 +9,9 @@ export function AuxShelf({ items }: AuxShelfProps) {
 
   return (
     <div className="aux-shelf" aria-label="Algorithm state variables">
-      {items.map((item) => (
+      {items.map((item, idx) => (
         <div
-          key={`${item.label}-${item.value}`}
+          key={`${item.label}-${idx}`}
           className={`aux-pill ${
             item.tone === 'highlight'
               ? 'aux-pill--highlight'

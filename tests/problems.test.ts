@@ -38,13 +38,81 @@ describe('Universal animation catalog invariants', () => {
         const result = problem.generate(preset.input);
         expect(result.steps.length).toBeGreaterThanOrEqual(2);
 
-        for (const step of result.steps) {
+        for (let idx = 0; idx < result.steps.length; idx++) {
+          const step = result.steps[idx];
           expect(step.title.trim().length).toBeGreaterThan(2);
           expect(step.caption.trim().length).toBeGreaterThan(8);
           expect(step.scene.kind).toBe(problem.stageKind);
           if (step.codeLine !== undefined) {
             expect(step.codeLine).toBeGreaterThanOrEqual(1);
             expect(step.codeLine).toBeLessThanOrEqual(problem.pseudocode.length);
+          }
+
+          if (idx > 0) {
+            expect(
+              JSON.stringify(step.scene),
+              `Unchanged consecutive scene in ${problem.slug}[${preset.id}] step ${idx}`,
+            ).not.toBe(JSON.stringify(result.steps[idx - 1].scene));
+          }
+
+          if (step.scene.kind === 'array') {
+            expect(step.scene.states.length).toBe(step.scene.values.length);
+            for (const ptr of step.scene.pointers ?? []) {
+              expect(ptr.index).toBeGreaterThanOrEqual(0);
+              expect(ptr.index).toBeLessThan(step.scene.values.length);
+            }
+          } else if (step.scene.kind === 'graph') {
+            const nodeIds = new Set(step.scene.nodes.map((n) => n.id));
+            expect(nodeIds.size).toBe(step.scene.nodes.length);
+            for (const edge of step.scene.edges) {
+              expect(nodeIds.has(edge.from)).toBe(true);
+              expect(nodeIds.has(edge.to)).toBe(true);
+            }
+            for (let a = 0; a < step.scene.nodes.length; a++) {
+              for (let b = a + 1; b < step.scene.nodes.length; b++) {
+                const dist = Math.hypot(
+                  step.scene.nodes[a].x - step.scene.nodes[b].x,
+                  step.scene.nodes[a].y - step.scene.nodes[b].y,
+                );
+                expect(
+                  dist,
+                  `Overlapping graph nodes in ${problem.slug}[${preset.id}] step ${idx}`,
+                ).toBeGreaterThanOrEqual(48);
+              }
+            }
+          } else if (step.scene.kind === 'tree') {
+            const nodeIds = new Set(step.scene.nodes.map((n) => n.id));
+            expect(nodeIds.size).toBe(step.scene.nodes.length);
+            for (const node of step.scene.nodes) {
+              if (node.parentId) {
+                expect(nodeIds.has(node.parentId)).toBe(true);
+              }
+            }
+            for (let a = 0; a < step.scene.nodes.length; a++) {
+              for (let b = a + 1; b < step.scene.nodes.length; b++) {
+                const dist = Math.hypot(
+                  step.scene.nodes[a].x - step.scene.nodes[b].x,
+                  step.scene.nodes[a].y - step.scene.nodes[b].y,
+                );
+                expect(
+                  dist,
+                  `Overlapping tree nodes in ${problem.slug}[${preset.id}] step ${idx}`,
+                ).toBeGreaterThanOrEqual(44);
+              }
+            }
+          } else if (step.scene.kind === 'grid') {
+            const cols = step.scene.cells[0]?.length ?? 0;
+            expect(cols).toBeGreaterThan(0);
+            for (const row of step.scene.cells) {
+              expect(row.length).toBe(cols);
+            }
+          } else if (step.scene.kind === 'lane') {
+            expect(step.scene.maxTime).toBeGreaterThan(step.scene.minTime);
+            for (const block of step.scene.blocks) {
+              expect(block.end).toBeGreaterThan(block.start);
+              expect(block.start).toBeGreaterThanOrEqual(step.scene.minTime);
+              expect(block.end).toBeLessThanOrEqual(step.scene.maxTime);
+            }
           }
         }
       }

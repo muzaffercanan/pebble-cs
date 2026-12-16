@@ -19,13 +19,20 @@ export function ArrayStage({ scene }: ArrayStageProps) {
         {scene.values.map((val, idx) => {
           const state = scene.states[idx] ?? 'idle';
           const pins = pointersByIndex.get(idx) ?? [];
+          const valStr = String(val);
+          const sizeClass =
+            valStr.length >= 5
+              ? 'array-tile--xs'
+              : valStr.length === 4
+                ? 'array-tile--sm'
+                : '';
           return (
             <div key={idx} className="array-slot" role="listitem">
               {pins.length > 0 && (
-                <div className="pointer-stack">
-                  {pins.map((pin) => (
+                <div className={`pointer-stack ${pins.length >= 2 ? 'pointer-stack--multi' : ''}`}>
+                  {pins.map((pin, pIdx) => (
                     <span
-                      key={pin.label}
+                      key={`${pin.label}-${pIdx}`}
                       className={`pointer-pin ${pin.tone ? `pointer-pin--${pin.tone}` : ''}`}
                     >
                       {pin.label}
@@ -33,7 +40,7 @@ export function ArrayStage({ scene }: ArrayStageProps) {
                   ))}
                 </div>
               )}
-              <div className={`array-tile array-tile--${state}`}>{val}</div>
+              <div className={`array-tile array-tile--${state} ${sizeClass}`.trim()}>{val}</div>
               <span className="array-index">[{idx}]</span>
             </div>
           );

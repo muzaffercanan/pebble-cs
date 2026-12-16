@@ -34,16 +34,40 @@ const PSEUDOCODE = [
 ];
 
 const CX = 280;
-const CY = 148;
-const RX = 140;
-const RY = 74;
+const CY = 154;
+const RING_RX = 216;
+const RING_RY = 96;
 
 function polarToXY(angle: number): { x: number; y: number } {
   const rad = ((angle - 90) * Math.PI) / 180;
   return {
-    x: Math.round(CX + RX * Math.cos(rad)),
-    y: Math.round(CY + RY * Math.sin(rad)),
+    x: Math.round(CX + RING_RX * Math.cos(rad)),
+    y: Math.round(CY + RING_RY * Math.sin(rad)),
   };
+}
+
+/**
+ * Gently relaxes visual angles around the clock face so close hash values
+ * (e.g. 210° and 225°) keep their clockwise order without overlapping circles or badges.
+ */
+function spreadVisualAngles(angles: number[], minGap = 43): number[] {
+  const n = angles.length;
+  if (n <= 1) return [...angles];
+  const gap = Math.min(minGap, Math.floor(360 / n) - 2);
+  const out = [...angles];
+  for (let pass = 0; pass < 16; pass++) {
+    for (let i = 0; i < n; i++) {
+      const next = (i + 1) % n;
+      let diff = out[next] - out[i];
+      if (next === 0) diff += 360;
+      if (diff < gap) {
+        const push = (gap - diff) / 2;
+        out[i] = (out[i] - push + 360) % 360;
+        out[next] = (out[next] + push) % 360;
+      }
+    }
+  }
+  return out;
 }
 
 function findOwner(keyAngle: number, servers: RingPoint[]): RingPoint {
@@ -64,8 +88,9 @@ function buildRingScene(
     ...keys.map((k) => ({ ...k, isServer: false })),
   ].sort((a, b) => a.angle - b.angle);
 
-  const nodes: GraphNodeView[] = combined.map((item) => {
-    const { x, y } = polarToXY(item.angle);
+  const visualAngles = spreadVisualAngles(combined.map((item) => item.angle));
+  const nodes: GraphNodeView[] = combined.map((item, idx) => {
+    const { x, y } = polarToXY(visualAngles[idx]);
     return {
       id: item.id,
       label: item.id,

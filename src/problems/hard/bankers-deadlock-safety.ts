@@ -40,6 +40,7 @@ function buildScene(
   activeState: GridCellState,
   sequence: string[],
   deadlocked: boolean,
+  verdict?: 'SAFE' | 'UNSAFE',
 ) {
   const colLabels = ['Alloc', 'Max', 'Need', 'Status'];
   const rowLabels = input.processes.map((p) => p.id);
@@ -75,6 +76,9 @@ function buildScene(
       tone: sequence.length === input.processes.length ? 'good' : 'default',
     },
     { label: 'Finished', value: `${sequence.length}/${input.processes.length}` },
+    ...(verdict
+      ? [{ label: 'Verdict', value: verdict, tone: (verdict === 'SAFE' ? 'good' : 'highlight') as AuxItem['tone'] }]
+      : []),
   ];
 
   return { kind: 'grid' as const, rowLabels, colLabels, cells, aux };
@@ -215,7 +219,7 @@ export const bankersDeadlockSafety: ProblemDefinition<BankerInput, BankerOutput>
         ? `All processes finished in safe order: ${sequence.join(' -> ')}.`
         : `Only ${sequence.length} of ${n} processes could finish; remaining processes risk deadlock.`,
       codeLine: 7,
-      scene: buildScene(input, needs, work, finished, order, null, 'idle', sequence, !safe),
+      scene: buildScene(input, needs, work, finished, order, null, 'idle', sequence, !safe, safe ? 'SAFE' : 'UNSAFE'),
     });
 
     return { steps, output: { safe, sequence } };

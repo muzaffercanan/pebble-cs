@@ -51,11 +51,34 @@ function bfsColors(root: RbNode | null): string[] {
 }
 
 function layoutRb(root: RbNode | null, focusKeys: Set<number>): TreeNodeView[] {
-  const views: TreeNodeView[] = [];
-  const visit = (node: RbNode | null, parentId: string | undefined, minX: number, maxX: number, depth: number) => {
+  if (!root) return [];
+
+  const inOrder: RbNode[] = [];
+  let maxDepth = 0;
+  const collect = (node: RbNode | null, depth: number) => {
     if (!node) return;
-    const x = Math.round((minX + maxX) / 2);
-    const y = Math.min(235, 52 + depth * 56);
+    if (depth > maxDepth) maxDepth = depth;
+    collect(node.left, depth + 1);
+    inOrder.push(node);
+    collect(node.right, depth + 1);
+  };
+  collect(root, 0);
+
+  const count = inOrder.length;
+  const span = Math.min(440, Math.max(0, (count - 1) * 76));
+  const startX = Math.round(280 - span / 2);
+  const xByKey = new Map<number, number>();
+  inOrder.forEach((n, idx) => {
+    const x = count === 1 ? 280 : Math.round(startX + (span * idx) / (count - 1));
+    xByKey.set(n.key, x);
+  });
+
+  const yStep = maxDepth > 0 ? Math.min(56, Math.floor(180 / maxDepth)) : 56;
+  const views: TreeNodeView[] = [];
+  const visit = (node: RbNode | null, parentId: string | undefined, depth: number) => {
+    if (!node) return;
+    const x = xByKey.get(node.key) ?? 280;
+    const y = 48 + depth * yStep;
     const id = `rb-${node.key}`;
     let state: GraphNodeState = node.color === 'R' ? 'path' : 'settled';
     if (focusKeys.has(node.key)) state = 'current';
@@ -68,10 +91,10 @@ function layoutRb(root: RbNode | null, focusKeys: Set<number>): TreeNodeView[] {
       badge: node.color === 'R' ? 'RED' : 'BLK',
       state,
     });
-    visit(node.left, id, minX, x, depth + 1);
-    visit(node.right, id, x, maxX, depth + 1);
+    visit(node.left, id, depth + 1);
+    visit(node.right, id, depth + 1);
   };
-  visit(root, undefined, 45, 515, 0);
+  visit(root, undefined, 0);
   return views;
 }
 

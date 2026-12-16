@@ -91,9 +91,9 @@ function computeTrieLayout(words: string[]): Map<string, LayoutNode> {
     leaf.x = leafCount === 1 ? 280 : Math.round(xMin + ((xMax - xMin) * idx) / (leafCount - 1));
   });
 
-  const yStep = maxDepth > 0 ? Math.min(45, Math.floor(180 / maxDepth)) : 45;
+  const yStep = maxDepth > 0 ? Math.min(56, Math.floor(196 / maxDepth)) : 56;
   function assignCoords(node: LayoutNode): number {
-    node.y = 55 + node.depth * yStep;
+    node.y = 44 + node.depth * yStep;
     if (node.children.size === 0) return node.x;
     const childXs: number[] = [];
     for (const child of node.children.values()) {

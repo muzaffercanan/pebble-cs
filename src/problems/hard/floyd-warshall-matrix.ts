@@ -92,6 +92,7 @@ export const floydWarshallMatrix: ProblemDefinition<FloydInput, FloydOutput> = {
         updated?: [number, number];
         parents?: [number, number][];
         done?: boolean;
+        noChange?: boolean;
       },
     ) => {
       const cells = dist.map((row, r) =>
@@ -123,6 +124,7 @@ export const floydWarshallMatrix: ProblemDefinition<FloydInput, FloydOutput> = {
           value: String(relaxations),
           tone: opts?.done ? 'good' : 'default',
         },
+        ...(opts?.noChange ? [{ label: 'Result', value: 'No shorter route' }] : []),
       ];
 
       steps.push({
@@ -180,7 +182,7 @@ export const floydWarshallMatrix: ProblemDefinition<FloydInput, FloydOutput> = {
           `No shortcuts via ${kName}`,
           `Routing through ${kName} did not improve any pair distance; move to the next pivot.`,
           5,
-          { pivot: k },
+          { pivot: k, noChange: true },
         );
       }
     }
