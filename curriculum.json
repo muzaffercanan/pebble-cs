@@ -593,7 +593,8 @@
       "course": "operating-systems",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-16"
     },
     {
       "slug": "unique-paths-grid",
@@ -646,7 +647,8 @@
       "course": "greedy",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-16"
     },
     {
       "slug": "kosaraju-two-pass-scc",
@@ -699,7 +701,8 @@
       "course": "theory",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-16"
     }
   ]
 }
