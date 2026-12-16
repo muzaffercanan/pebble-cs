@@ -24,6 +24,9 @@ import { raftLeaderElection } from '../src/problems/hard/raft-leader-election';
 import { arpAddressLookup } from '../src/problems/easy/arp-address-lookup';
 import { diskScanElevator } from '../src/problems/medium/disk-scan-elevator';
 import { subsetSumDpGrid } from '../src/problems/hard/subset-sum-dp-grid';
+import { clockPageReplacement } from '../src/problems/easy/clock-page-replacement';
+import { fractionKnapsackGreedy } from '../src/problems/medium/fraction-knapsack-greedy';
+import { regexNfaThompson } from '../src/problems/hard/regex-nfa-thompson';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -601,6 +604,81 @@ describe('2026-12-15 daily trio outputs', () => {
     expect(subsetSumDpGrid.generate(subsetSumDpGrid.presets[2].input).output).toEqual({
       possible: true,
       subset: [4, 5],
+    });
+  });
+});
+
+describe('2026-12-16 daily trio outputs', () => {
+  it('spares R=1 pages and tracks faults in OS Clock (Second-Chance) Paging', () => {
+    expect(clockPageReplacement.generate(clockPageReplacement.presets[0].input).output).toEqual({
+      faults: 6,
+      hits: 2,
+      finalFrames: [4, 0, 3],
+      finalRefBits: [1, 0, 0],
+      hand: 1,
+    });
+    expect(clockPageReplacement.generate(clockPageReplacement.presets[1].input).output).toEqual({
+      faults: 6,
+      hits: 2,
+      finalFrames: [4, 1, 5],
+      finalRefBits: [1, 1, 1],
+      hand: 0,
+    });
+    expect(clockPageReplacement.generate(clockPageReplacement.presets[2].input).output).toEqual({
+      faults: 6,
+      hits: 0,
+      finalFrames: [4, 1, 2],
+      finalRefBits: [1, 1, 1],
+      hand: 0,
+    });
+  });
+
+  it('maximizes value across whole and fractional cuts in Fractional Knapsack Value Ratio', () => {
+    expect(fractionKnapsackGreedy.generate(fractionKnapsackGreedy.presets[0].input).output).toEqual({
+      maxValue: 240,
+      picks: [
+        { id: 'A', weightTaken: 10, valueGained: 60 },
+        { id: 'B', weightTaken: 20, valueGained: 100 },
+        { id: 'C', weightTaken: 20, valueGained: 80 },
+      ],
+    });
+    expect(fractionKnapsackGreedy.generate(fractionKnapsackGreedy.presets[1].input).output).toEqual({
+      maxValue: 60,
+      picks: [
+        { id: 'B', weightTaken: 3, valueGained: 21 },
+        { id: 'C', weightTaken: 4, valueGained: 24 },
+        { id: 'D', weightTaken: 3, valueGained: 15 },
+      ],
+    });
+    expect(fractionKnapsackGreedy.generate(fractionKnapsackGreedy.presets[2].input).output).toEqual({
+      maxValue: 56,
+      picks: [
+        { id: 'D', weightTaken: 2, valueGained: 12 },
+        { id: 'B', weightTaken: 4, valueGained: 20 },
+        { id: 'C', weightTaken: 6, valueGained: 24 },
+      ],
+    });
+  });
+
+  it('tracks ε-closures, bypass jumps, and empty-set rejects in NFA Epsilon-Closure Walk', () => {
+    expect(regexNfaThompson.generate(regexNfaThompson.presets[0].input).output).toEqual({
+      accepted: true,
+      finalStates: ['q1', 'q2', 'q3', 'q4', 'q6', 'q7', 'q8'],
+      history: [
+        ['q0', 'q1', 'q2', 'q4', 'q7'],
+        ['q1', 'q2', 'q4', 'q5', 'q6', 'q7'],
+        ['q1', 'q2', 'q3', 'q4', 'q6', 'q7', 'q8'],
+      ],
+    });
+    expect(regexNfaThompson.generate(regexNfaThompson.presets[1].input).output).toEqual({
+      accepted: true,
+      finalStates: ['q5'],
+      history: [['q0'], ['q1', 'q2', 'q4'], ['q5']],
+    });
+    expect(regexNfaThompson.generate(regexNfaThompson.presets[2].input).output).toEqual({
+      accepted: false,
+      finalStates: [],
+      history: [['q0', 'q1', 'q4'], ['q2'], []],
     });
   });
 });
