@@ -703,6 +703,153 @@
       "stageKind": "graph",
       "status": "done",
       "completedOn": "2026-12-16"
+    },
+    {
+      "slug": "reverse-linked-list",
+      "title": "In-Place Linked List Reversal",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-17"
+    },
+    {
+      "slug": "bloom-filter-bits",
+      "title": "Bloom Filter Bit Array",
+      "course": "databases",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "dhcp-dora-handshake",
+      "title": "DHCP DORA IP Lease Handshake",
+      "course": "networks",
+      "difficulty": "easy",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "symmetric-tree-check",
+      "title": "Symmetric Binary Tree Mirror",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "pascal-binomial-grid",
+      "title": "Pascal's Triangle DP Table",
+      "course": "dynamic-programming",
+      "difficulty": "easy",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "optimal-page-replacement",
+      "title": "OS Belady Optimal Paging",
+      "course": "operating-systems",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "bst-delete-successor",
+      "title": "BST Delete & In-Order Successor",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-17"
+    },
+    {
+      "slug": "srtf-preemptive-cpu",
+      "title": "OS Preemptive SRTF Scheduler",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "min-path-sum-grid",
+      "title": "Minimum Path Sum Grid",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "quickselect-kth",
+      "title": "Quickselect K-th Element",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "token-bucket-limiter",
+      "title": "Token Bucket Traffic Shaper",
+      "course": "networks",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "shunting-yard-rpn",
+      "title": "Shunting-Yard Infix to Postfix",
+      "course": "theory",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "two-phase-commit-db",
+      "title": "Distributed Two-Phase Commit (2PC)",
+      "course": "databases",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-17"
+    },
+    {
+      "slug": "segment-tree-range",
+      "title": "Segment Tree Range Sum & Update",
+      "course": "algorithms-dsa",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "tarjan-bridges-graph",
+      "title": "Tarjan's Bridge Edges (DFS Low-Link)",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "wildcard-match-grid",
+      "title": "Wildcard Pattern Matching DP",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "mlfq-cpu-scheduler",
+      "title": "OS Multi-Level Feedback Queue",
+      "course": "operating-systems",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "tcp-congestion-aimd",
+      "title": "TCP Slow Start & AIMD Control",
+      "course": "networks",
+      "difficulty": "hard",
+      "stageKind": "array",
+      "status": "queued"
     }
   ]
 }

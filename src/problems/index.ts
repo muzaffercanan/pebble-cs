@@ -25,6 +25,7 @@ import { cycleDetectFloyd } from './easy/cycle-detect-floyd';
 import { radixSortDigits } from './easy/radix-sort-digits';
 import { arpAddressLookup } from './easy/arp-address-lookup';
 import { clockPageReplacement } from './easy/clock-page-replacement';
+import { reverseLinkedList } from './easy/reverse-linked-list';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -51,6 +52,7 @@ import { courseScheduleCycle } from './medium/course-schedule-cycle';
 import { lcaBinaryTree } from './medium/lca-binary-tree';
 import { diskScanElevator } from './medium/disk-scan-elevator';
 import { fractionKnapsackGreedy } from './medium/fraction-knapsack-greedy';
+import { bstDeleteSuccessor } from './medium/bst-delete-successor';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -77,6 +79,7 @@ import { redBlackInsertFix } from './hard/red-black-insert-fix';
 import { raftLeaderElection } from './hard/raft-leader-election';
 import { subsetSumDpGrid } from './hard/subset-sum-dp-grid';
 import { regexNfaThompson } from './hard/regex-nfa-thompson';
+import { twoPhaseCommitDb } from './hard/two-phase-commit-db';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -106,6 +109,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   radixSortDigits,
   arpAddressLookup,
   clockPageReplacement,
+  reverseLinkedList,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -132,6 +136,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   lcaBinaryTree,
   diskScanElevator,
   fractionKnapsackGreedy,
+  bstDeleteSuccessor,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -158,4 +163,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   raftLeaderElection,
   subsetSumDpGrid,
   regexNfaThompson,
+  twoPhaseCommitDb,
 ];
