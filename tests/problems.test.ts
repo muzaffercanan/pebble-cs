@@ -27,6 +27,9 @@ import { subsetSumDpGrid } from '../src/problems/hard/subset-sum-dp-grid';
 import { clockPageReplacement } from '../src/problems/easy/clock-page-replacement';
 import { fractionKnapsackGreedy } from '../src/problems/medium/fraction-knapsack-greedy';
 import { regexNfaThompson } from '../src/problems/hard/regex-nfa-thompson';
+import { reverseLinkedList } from '../src/problems/easy/reverse-linked-list';
+import { bstDeleteSuccessor } from '../src/problems/medium/bst-delete-successor';
+import { twoPhaseCommitDb } from '../src/problems/hard/two-phase-commit-db';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -679,6 +682,77 @@ describe('2026-12-16 daily trio outputs', () => {
       accepted: false,
       finalStates: [],
       history: [['q0', 'q1', 'q4'], ['q2'], []],
+    });
+  });
+});
+
+describe('2026-12-17 daily trio outputs', () => {
+  it('reverses chains in place across 5, 4, and 2 nodes in In-Place Linked List Reversal', () => {
+    expect(reverseLinkedList.generate(reverseLinkedList.presets[0].input).output).toEqual({
+      head: '5',
+      order: ['5', '4', '3', '2', '1'],
+      flips: 5,
+    });
+    expect(reverseLinkedList.generate(reverseLinkedList.presets[1].input).output).toEqual({
+      head: 'D',
+      order: ['D', 'C', 'B', 'A'],
+      flips: 4,
+    });
+    expect(reverseLinkedList.generate(reverseLinkedList.presets[2].input).output).toEqual({
+      head: 'Q',
+      order: ['Q', 'P'],
+      flips: 2,
+    });
+  });
+
+  it('handles 2-child successor, 1-child bypass, and leaf unlink in BST Delete & In-Order Successor', () => {
+    expect(bstDeleteSuccessor.generate(bstDeleteSuccessor.presets[0].input).output).toEqual({
+      deleted: 20,
+      caseKind: '2-child',
+      successor: 25,
+      inOrder: [5, 10, 15, 25, 27, 30, 35],
+      levelOrder: [25, 10, 30, 5, 15, 27, 35],
+    });
+    expect(bstDeleteSuccessor.generate(bstDeleteSuccessor.presets[1].input).output).toEqual({
+      deleted: 12,
+      caseKind: '1-child',
+      successor: null,
+      inOrder: [8, 10, 18, 22, 26, 30],
+      levelOrder: [18, 8, 26, 10, 22, 30],
+    });
+    expect(bstDeleteSuccessor.generate(bstDeleteSuccessor.presets[2].input).output).toEqual({
+      deleted: 14,
+      caseKind: '0-child',
+      successor: null,
+      inOrder: [6, 10, 16, 20, 24, 28],
+      levelOrder: [16, 10, 24, 6, 20, 28],
+    });
+  });
+
+  it('decides unanimous commits, early NO aborts, and timeouts in Distributed Two-Phase Commit', () => {
+    expect(twoPhaseCommitDb.generate(twoPhaseCommitDb.presets[0].input).output).toEqual({
+      decision: 'COMMIT',
+      yesVotes: ['S1', 'S3', 'S2'],
+      noVotes: [],
+      timedOut: [],
+      acks: 3,
+      totalMs: 48,
+    });
+    expect(twoPhaseCommitDb.generate(twoPhaseCommitDb.presets[1].input).output).toEqual({
+      decision: 'ABORT',
+      yesVotes: ['S1'],
+      noVotes: ['S2'],
+      timedOut: [],
+      acks: 3,
+      totalMs: 41,
+    });
+    expect(twoPhaseCommitDb.generate(twoPhaseCommitDb.presets[2].input).output).toEqual({
+      decision: 'ABORT',
+      yesVotes: ['S1', 'S2'],
+      noVotes: [],
+      timedOut: ['S3'],
+      acks: 2,
+      totalMs: 50,
     });
   });
 });
