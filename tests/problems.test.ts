@@ -30,6 +30,9 @@ import { regexNfaThompson } from '../src/problems/hard/regex-nfa-thompson';
 import { reverseLinkedList } from '../src/problems/easy/reverse-linked-list';
 import { bstDeleteSuccessor } from '../src/problems/medium/bst-delete-successor';
 import { twoPhaseCommitDb } from '../src/problems/hard/two-phase-commit-db';
+import { bloomFilterBits } from '../src/problems/easy/bloom-filter-bits';
+import { srtfPreemptiveCpu } from '../src/problems/medium/srtf-preemptive-cpu';
+import { segmentTreeRange } from '../src/problems/hard/segment-tree-range';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -753,6 +756,101 @@ describe('2026-12-17 daily trio outputs', () => {
       timedOut: ['S3'],
       acks: 2,
       totalMs: 50,
+    });
+  });
+});
+
+describe('2026-12-18 daily trio outputs', () => {
+  it('detects true negatives, true positives, and collision false positives in Bloom Filter Bit Array', () => {
+    expect(bloomFilterBits.generate(bloomFilterBits.presets[0].input).output).toEqual({
+      bits: [1, 0, 0, 0, 1, 0, 1, 0],
+      setCount: 3,
+      falsePositives: 1,
+      results: [
+        { key: 'dog', indices: [4, 6], mayContain: true, actuallyInserted: true, outcome: 'true-positive' },
+        { key: 'owl', indices: [4, 0], mayContain: true, actuallyInserted: false, outcome: 'false-positive' },
+        { key: 'fox', indices: [7, 3], mayContain: false, actuallyInserted: false, outcome: 'true-negative' },
+      ],
+    });
+    expect(bloomFilterBits.generate(bloomFilterBits.presets[1].input).output).toEqual({
+      bits: [0, 0, 1, 1, 0, 0, 0, 1, 1, 0],
+      setCount: 4,
+      falsePositives: 0,
+      results: [
+        { key: 'cat', indices: [2, 8], mayContain: true, actuallyInserted: true, outcome: 'true-positive' },
+        { key: 'ham', indices: [0, 2], mayContain: false, actuallyInserted: false, outcome: 'true-negative' },
+        { key: 'egg', indices: [7, 1], mayContain: false, actuallyInserted: false, outcome: 'true-negative' },
+      ],
+    });
+    expect(bloomFilterBits.generate(bloomFilterBits.presets[2].input).output).toEqual({
+      bits: [1, 0, 1, 0, 1, 0, 1, 0],
+      setCount: 4,
+      falsePositives: 1,
+      results: [
+        { key: 'oat', indices: [2, 4], mayContain: true, actuallyInserted: true, outcome: 'true-positive' },
+        { key: 'fox', indices: [7, 3], mayContain: false, actuallyInserted: false, outcome: 'true-negative' },
+        { key: 'eel', indices: [4, 2], mayContain: true, actuallyInserted: false, outcome: 'false-positive' },
+      ],
+    });
+  });
+
+  it('preempts only strictly shorter arrivals across cascade, non-preemptive, and idle-gap workloads in SRTF', () => {
+    expect(srtfPreemptiveCpu.generate(srtfPreemptiveCpu.presets[0].input).output).toEqual({
+      slices: [
+        { id: 'P1', start: 0, end: 1 },
+        { id: 'P2', start: 1, end: 2 },
+        { id: 'P3', start: 2, end: 4 },
+        { id: 'P4', start: 4, end: 5 },
+        { id: 'P2', start: 5, end: 8 },
+        { id: 'P1', start: 8, end: 15 },
+      ],
+      completionTimes: { P3: 4, P4: 5, P2: 8, P1: 15 },
+      avgWait: 2.75,
+      preemptions: 2,
+      totalTime: 15,
+    });
+    expect(srtfPreemptiveCpu.generate(srtfPreemptiveCpu.presets[1].input).output).toEqual({
+      slices: [
+        { id: 'P1', start: 0, end: 3 },
+        { id: 'P3', start: 3, end: 5 },
+        { id: 'P2', start: 5, end: 10 },
+      ],
+      completionTimes: { P1: 3, P3: 5, P2: 10 },
+      avgWait: 1.67,
+      preemptions: 0,
+      totalTime: 10,
+    });
+    expect(srtfPreemptiveCpu.generate(srtfPreemptiveCpu.presets[2].input).output).toEqual({
+      slices: [
+        { id: 'P1', start: 0, end: 2 },
+        { id: 'P2', start: 4, end: 6 },
+        { id: 'P3', start: 6, end: 7 },
+        { id: 'P4', start: 7, end: 8 },
+        { id: 'P3', start: 8, end: 10 },
+        { id: 'P2', start: 10, end: 14 },
+      ],
+      completionTimes: { P1: 2, P4: 8, P3: 10, P2: 14 },
+      avgWait: 1.25,
+      preemptions: 2,
+      totalTime: 14,
+    });
+  });
+
+  it('answers range queries and propagates point updates up the spine in Segment Tree Range Sum & Update', () => {
+    expect(segmentTreeRange.generate(segmentTreeRange.presets[0].input).output).toEqual({
+      queryResults: [19, 26],
+      finalLeaves: [2, 5, 8, 4, 9, 3],
+      rootSum: 31,
+    });
+    expect(segmentTreeRange.generate(segmentTreeRange.presets[1].input).output).toEqual({
+      queryResults: [27, 16],
+      finalLeaves: [3, 1, 4, 1, 5, 2, 2, 6],
+      rootSum: 24,
+    });
+    expect(segmentTreeRange.generate(segmentTreeRange.presets[2].input).output).toEqual({
+      queryResults: [7, 19],
+      finalLeaves: [11, 2, 6, 4],
+      rootSum: 23,
     });
   });
 });
