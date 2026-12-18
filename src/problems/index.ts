@@ -26,6 +26,7 @@ import { radixSortDigits } from './easy/radix-sort-digits';
 import { arpAddressLookup } from './easy/arp-address-lookup';
 import { clockPageReplacement } from './easy/clock-page-replacement';
 import { reverseLinkedList } from './easy/reverse-linked-list';
+import { bloomFilterBits } from './easy/bloom-filter-bits';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -53,6 +54,7 @@ import { lcaBinaryTree } from './medium/lca-binary-tree';
 import { diskScanElevator } from './medium/disk-scan-elevator';
 import { fractionKnapsackGreedy } from './medium/fraction-knapsack-greedy';
 import { bstDeleteSuccessor } from './medium/bst-delete-successor';
+import { srtfPreemptiveCpu } from './medium/srtf-preemptive-cpu';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -80,6 +82,7 @@ import { raftLeaderElection } from './hard/raft-leader-election';
 import { subsetSumDpGrid } from './hard/subset-sum-dp-grid';
 import { regexNfaThompson } from './hard/regex-nfa-thompson';
 import { twoPhaseCommitDb } from './hard/two-phase-commit-db';
+import { segmentTreeRange } from './hard/segment-tree-range';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -110,6 +113,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   arpAddressLookup,
   clockPageReplacement,
   reverseLinkedList,
+  bloomFilterBits,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -137,6 +141,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   diskScanElevator,
   fractionKnapsackGreedy,
   bstDeleteSuccessor,
+  srtfPreemptiveCpu,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -164,4 +169,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   subsetSumDpGrid,
   regexNfaThompson,
   twoPhaseCommitDb,
+  segmentTreeRange,
 ];

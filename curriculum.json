@@ -719,7 +719,8 @@
       "course": "databases",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-18"
     },
     {
       "slug": "dhcp-dora-handshake",
@@ -768,7 +769,8 @@
       "course": "operating-systems",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-18"
     },
     {
       "slug": "min-path-sum-grid",
@@ -817,7 +819,8 @@
       "course": "algorithms-dsa",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-18"
     },
     {
       "slug": "tarjan-bridges-graph",
