@@ -728,7 +728,8 @@
       "course": "networks",
       "difficulty": "easy",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-19"
     },
     {
       "slug": "symmetric-tree-check",
@@ -778,7 +779,8 @@
       "course": "dynamic-programming",
       "difficulty": "medium",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-19"
     },
     {
       "slug": "quickselect-kth",
@@ -828,7 +830,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "graph",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-19"
     },
     {
       "slug": "wildcard-match-grid",
