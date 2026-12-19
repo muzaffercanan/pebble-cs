@@ -33,6 +33,9 @@ import { twoPhaseCommitDb } from '../src/problems/hard/two-phase-commit-db';
 import { bloomFilterBits } from '../src/problems/easy/bloom-filter-bits';
 import { srtfPreemptiveCpu } from '../src/problems/medium/srtf-preemptive-cpu';
 import { segmentTreeRange } from '../src/problems/hard/segment-tree-range';
+import { dhcpDoraHandshake } from '../src/problems/easy/dhcp-dora-handshake';
+import { minPathSumGrid } from '../src/problems/medium/min-path-sum-grid';
+import { tarjanBridgesGraph } from '../src/problems/hard/tarjan-bridges-graph';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -851,6 +854,82 @@ describe('2026-12-18 daily trio outputs', () => {
       queryResults: [7, 19],
       finalLeaves: [11, 2, 6, 4],
       rootSum: 23,
+    });
+  });
+});
+
+describe('2026-12-19 daily trio outputs', () => {
+  it('leases, declines competing offers, and resets on NAK in DHCP DORA IP Lease Handshake', () => {
+    expect(dhcpDoraHandshake.generate(dhcpDoraHandshake.presets[0].input).output).toEqual({
+      outcome: 'ACK',
+      chosenServer: 'S1',
+      leasedIp: '192.168.1.42',
+      declinedServers: [],
+      totalMs: 44,
+    });
+    expect(dhcpDoraHandshake.generate(dhcpDoraHandshake.presets[1].input).output).toEqual({
+      outcome: 'ACK',
+      chosenServer: 'S1',
+      leasedIp: '10.0.0.20',
+      declinedServers: ['S2'],
+      totalMs: 36,
+    });
+    expect(dhcpDoraHandshake.generate(dhcpDoraHandshake.presets[2].input).output).toEqual({
+      outcome: 'NAK',
+      chosenServer: 'S1',
+      leasedIp: null,
+      declinedServers: [],
+      totalMs: 40,
+    });
+  });
+
+  it('avoids greedy traps and recovers minimum toll paths in Minimum Path Sum Grid', () => {
+    expect(minPathSumGrid.generate(minPathSumGrid.presets[0].input).output).toEqual({
+      minSum: 7,
+      path: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 2],
+        [2, 2],
+      ],
+    });
+    expect(minPathSumGrid.generate(minPathSumGrid.presets[1].input).output).toEqual({
+      minSum: 8,
+      path: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [1, 2],
+        [2, 2],
+        [2, 3],
+      ],
+    });
+    expect(minPathSumGrid.generate(minPathSumGrid.presets[2].input).output).toEqual({
+      minSum: 10,
+      path: [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+        [2, 2],
+        [3, 2],
+      ],
+    });
+  });
+
+  it("finds bridge edges and exact low-links in Tarjan's Bridge Edges", () => {
+    expect(tarjanBridgesGraph.generate(tarjanBridgesGraph.presets[0].input).output).toEqual({
+      bridges: ['C-D'],
+      lows: { A: 0, B: 0, C: 0, D: 3, E: 3, F: 3 },
+    });
+    expect(tarjanBridgesGraph.generate(tarjanBridgesGraph.presets[1].input).output).toEqual({
+      bridges: ['4-5', '0-1'],
+      lows: { '0': 0, '1': 1, '2': 1, '3': 1, '4': 2, '5': 5 },
+    });
+    expect(tarjanBridgesGraph.generate(tarjanBridgesGraph.presets[2].input).output).toEqual({
+      bridges: [],
+      lows: { P: 0, Q: 0, R: 0, S: 0, T: 0 },
     });
   });
 });
