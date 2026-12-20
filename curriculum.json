@@ -737,7 +737,8 @@
       "course": "graphs-trees",
       "difficulty": "easy",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-20"
     },
     {
       "slug": "pascal-binomial-grid",
@@ -788,7 +789,8 @@
       "course": "algorithms-dsa",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-20"
     },
     {
       "slug": "token-bucket-limiter",
@@ -839,7 +841,8 @@
       "course": "dynamic-programming",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-20"
     },
     {
       "slug": "mlfq-cpu-scheduler",
