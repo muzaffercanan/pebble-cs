@@ -36,6 +36,9 @@ import { segmentTreeRange } from '../src/problems/hard/segment-tree-range';
 import { dhcpDoraHandshake } from '../src/problems/easy/dhcp-dora-handshake';
 import { minPathSumGrid } from '../src/problems/medium/min-path-sum-grid';
 import { tarjanBridgesGraph } from '../src/problems/hard/tarjan-bridges-graph';
+import { symmetricTreeCheck } from '../src/problems/easy/symmetric-tree-check';
+import { quickselectKth } from '../src/problems/medium/quickselect-kth';
+import { wildcardMatchGrid } from '../src/problems/hard/wildcard-match-grid';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -930,6 +933,79 @@ describe('2026-12-19 daily trio outputs', () => {
     expect(tarjanBridgesGraph.generate(tarjanBridgesGraph.presets[2].input).output).toEqual({
       bridges: [],
       lows: { P: 0, Q: 0, R: 0, S: 0, T: 0 },
+    });
+  });
+});
+
+describe('2026-12-20 daily trio outputs', () => {
+  it('checks mirrored values and structural pairs in Symmetric Binary Tree Mirror', () => {
+    expect(symmetricTreeCheck.generate(symmetricTreeCheck.presets[0].input).output).toEqual({
+      symmetric: true,
+      checkedPairs: 3,
+      mismatchPair: null,
+    });
+    expect(symmetricTreeCheck.generate(symmetricTreeCheck.presets[1].input).output).toEqual({
+      symmetric: false,
+      checkedPairs: 3,
+      mismatchPair: ['5', '4'],
+    });
+    expect(symmetricTreeCheck.generate(symmetricTreeCheck.presets[2].input).output).toEqual({
+      symmetric: false,
+      checkedPairs: 2,
+      mismatchPair: [null, '3'],
+    });
+  });
+
+  it('prunes wrong halves and locates rank k in Quickselect K-th Element', () => {
+    expect(quickselectKth.generate(quickselectKth.presets[0].input).output).toEqual({
+      value: 7,
+      index: 2,
+      partitions: 3,
+      comparisons: 10,
+    });
+    expect(quickselectKth.generate(quickselectKth.presets[1].input).output).toEqual({
+      value: 12,
+      index: 4,
+      partitions: 3,
+      comparisons: 6,
+    });
+    expect(quickselectKth.generate(quickselectKth.presets[2].input).output).toEqual({
+      value: 5,
+      index: 2,
+      partitions: 1,
+      comparisons: 4,
+    });
+  });
+
+  it('handles zero-width stars, expansions, and greedy traps in Wildcard Pattern Matching DP', () => {
+    expect(wildcardMatchGrid.generate(wildcardMatchGrid.presets[0].input).output).toEqual({
+      matched: true,
+      trueCells: 8,
+      path: [
+        [0, 0],
+        [1, 1],
+        [1, 2],
+        [2, 2],
+        [3, 3],
+        [4, 4],
+      ],
+    });
+    expect(wildcardMatchGrid.generate(wildcardMatchGrid.presets[1].input).output).toEqual({
+      matched: false,
+      trueCells: 11,
+      path: [],
+    });
+    expect(wildcardMatchGrid.generate(wildcardMatchGrid.presets[2].input).output).toEqual({
+      matched: true,
+      trueCells: 11,
+      path: [
+        [0, 0],
+        [0, 1],
+        [1, 2],
+        [1, 3],
+        [2, 4],
+        [3, 5],
+      ],
     });
   });
 });
