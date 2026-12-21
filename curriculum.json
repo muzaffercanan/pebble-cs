@@ -746,7 +746,8 @@
       "course": "dynamic-programming",
       "difficulty": "easy",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-21"
     },
     {
       "slug": "optimal-page-replacement",
@@ -798,7 +799,8 @@
       "course": "networks",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-21"
     },
     {
       "slug": "shunting-yard-rpn",
@@ -850,7 +852,8 @@
       "course": "operating-systems",
       "difficulty": "hard",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-21"
     },
     {
       "slug": "tcp-congestion-aimd",

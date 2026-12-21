@@ -29,6 +29,7 @@ import { reverseLinkedList } from './easy/reverse-linked-list';
 import { bloomFilterBits } from './easy/bloom-filter-bits';
 import { dhcpDoraHandshake } from './easy/dhcp-dora-handshake';
 import { symmetricTreeCheck } from './easy/symmetric-tree-check';
+import { pascalBinomialGrid } from './easy/pascal-binomial-grid';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -59,6 +60,7 @@ import { bstDeleteSuccessor } from './medium/bst-delete-successor';
 import { srtfPreemptiveCpu } from './medium/srtf-preemptive-cpu';
 import { minPathSumGrid } from './medium/min-path-sum-grid';
 import { quickselectKth } from './medium/quickselect-kth';
+import { tokenBucketLimiter } from './medium/token-bucket-limiter';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -89,6 +91,7 @@ import { twoPhaseCommitDb } from './hard/two-phase-commit-db';
 import { segmentTreeRange } from './hard/segment-tree-range';
 import { tarjanBridgesGraph } from './hard/tarjan-bridges-graph';
 import { wildcardMatchGrid } from './hard/wildcard-match-grid';
+import { mlfqCpuScheduler } from './hard/mlfq-cpu-scheduler';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -122,6 +125,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   bloomFilterBits,
   dhcpDoraHandshake,
   symmetricTreeCheck,
+  pascalBinomialGrid,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -152,6 +156,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   srtfPreemptiveCpu,
   minPathSumGrid,
   quickselectKth,
+  tokenBucketLimiter,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -182,4 +187,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   segmentTreeRange,
   tarjanBridgesGraph,
   wildcardMatchGrid,
+  mlfqCpuScheduler,
 ];
