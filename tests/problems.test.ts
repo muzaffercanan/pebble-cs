@@ -39,6 +39,9 @@ import { tarjanBridgesGraph } from '../src/problems/hard/tarjan-bridges-graph';
 import { symmetricTreeCheck } from '../src/problems/easy/symmetric-tree-check';
 import { quickselectKth } from '../src/problems/medium/quickselect-kth';
 import { wildcardMatchGrid } from '../src/problems/hard/wildcard-match-grid';
+import { pascalBinomialGrid } from '../src/problems/easy/pascal-binomial-grid';
+import { tokenBucketLimiter } from '../src/problems/medium/token-bucket-limiter';
+import { mlfqCpuScheduler } from '../src/problems/hard/mlfq-cpu-scheduler';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1006,6 +1009,97 @@ describe('2026-12-20 daily trio outputs', () => {
         [2, 4],
         [3, 5],
       ],
+    });
+  });
+});
+
+describe('2026-12-21 daily trio outputs', () => {
+  it("computes binomial entries and row prefixes in Pascal's Triangle DP Table", () => {
+    expect(pascalBinomialGrid.generate(pascalBinomialGrid.presets[0].input).output).toEqual({
+      value: 10,
+      row: [1, 5, 10],
+    });
+    expect(pascalBinomialGrid.generate(pascalBinomialGrid.presets[1].input).output).toEqual({
+      value: 20,
+      row: [1, 6, 15, 20],
+    });
+    expect(pascalBinomialGrid.generate(pascalBinomialGrid.presets[2].input).output).toEqual({
+      value: 1,
+      row: [1, 4, 6, 4, 1],
+    });
+  });
+
+  it('enforces bursts, shaped waits, and refill capacity caps in Token Bucket Traffic Shaper', () => {
+    expect(tokenBucketLimiter.generate(tokenBucketLimiter.presets[0].input).output).toEqual({
+      accepted: ['P1', 'P2', 'P4', 'P5'],
+      dropped: ['P3'],
+      shaped: [],
+      sendTimes: { P1: 0, P2: 0, P4: 2, P5: 5 },
+      finalTokens: 0,
+    });
+    expect(tokenBucketLimiter.generate(tokenBucketLimiter.presets[1].input).output).toEqual({
+      accepted: ['P1', 'P2', 'P3', 'P4'],
+      dropped: [],
+      shaped: ['P2', 'P3'],
+      sendTimes: { P1: 0, P2: 2, P3: 3, P4: 5 },
+      finalTokens: 0,
+    });
+    expect(tokenBucketLimiter.generate(tokenBucketLimiter.presets[2].input).output).toEqual({
+      accepted: ['P1', 'P2', 'P4'],
+      dropped: ['P3'],
+      shaped: [],
+      sendTimes: { P1: 0, P2: 6, P4: 8 },
+      finalTokens: 0,
+    });
+  });
+
+  it('handles demotion, preemption, priority boost, and Q2 round-robin in OS Multi-Level Feedback Queue', () => {
+    expect(mlfqCpuScheduler.generate(mlfqCpuScheduler.presets[0].input).output).toEqual({
+      slices: [
+        { id: 'P1', level: 0, start: 0, end: 2 },
+        { id: 'P1', level: 1, start: 2, end: 3 },
+        { id: 'P2', level: 0, start: 3, end: 5 },
+        { id: 'P1', level: 1, start: 5, end: 8 },
+        { id: 'P1', level: 2, start: 8, end: 9 },
+        { id: 'P3', level: 0, start: 9, end: 10 },
+        { id: 'P1', level: 2, start: 10, end: 12 },
+      ],
+      completionTimes: { P2: 5, P3: 10, P1: 12 },
+      demotions: 2,
+      preemptions: 2,
+      boosts: 0,
+    });
+    expect(mlfqCpuScheduler.generate(mlfqCpuScheduler.presets[1].input).output).toEqual({
+      slices: [
+        { id: 'P1', level: 0, start: 0, end: 2 },
+        { id: 'P1', level: 1, start: 2, end: 5 },
+        { id: 'P2', level: 0, start: 5, end: 7 },
+        { id: 'P1', level: 2, start: 7, end: 8 },
+        { id: 'P3', level: 0, start: 8, end: 10 },
+        { id: 'P3', level: 0, start: 10, end: 12 },
+        { id: 'P1', level: 0, start: 12, end: 14 },
+        { id: 'P4', level: 0, start: 14, end: 16 },
+      ],
+      completionTimes: { P2: 7, P3: 12, P1: 14, P4: 16 },
+      demotions: 3,
+      preemptions: 1,
+      boosts: 1,
+    });
+    expect(mlfqCpuScheduler.generate(mlfqCpuScheduler.presets[2].input).output).toEqual({
+      slices: [
+        { id: 'P1', level: 0, start: 0, end: 2 },
+        { id: 'P2', level: 0, start: 2, end: 4 },
+        { id: 'P3', level: 0, start: 4, end: 5 },
+        { id: 'P1', level: 1, start: 5, end: 8 },
+        { id: 'P2', level: 1, start: 8, end: 11 },
+        { id: 'P1', level: 2, start: 11, end: 15 },
+        { id: 'P2', level: 2, start: 15, end: 19 },
+        { id: 'P1', level: 2, start: 19, end: 20 },
+      ],
+      completionTimes: { P3: 5, P2: 19, P1: 20 },
+      demotions: 4,
+      preemptions: 0,
+      boosts: 0,
     });
   });
 });
