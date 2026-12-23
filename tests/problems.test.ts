@@ -42,6 +42,9 @@ import { wildcardMatchGrid } from '../src/problems/hard/wildcard-match-grid';
 import { pascalBinomialGrid } from '../src/problems/easy/pascal-binomial-grid';
 import { tokenBucketLimiter } from '../src/problems/medium/token-bucket-limiter';
 import { mlfqCpuScheduler } from '../src/problems/hard/mlfq-cpu-scheduler';
+import { optimalPageReplacement } from '../src/problems/easy/optimal-page-replacement';
+import { shuntingYardRpn } from '../src/problems/medium/shunting-yard-rpn';
+import { tcpCongestionAimd } from '../src/problems/hard/tcp-congestion-aimd';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1100,6 +1103,81 @@ describe('2026-12-21 daily trio outputs', () => {
       demotions: 4,
       preemptions: 0,
       boosts: 0,
+    });
+  });
+});
+
+describe('2026-12-23 daily trio outputs', () => {
+  it('evicts farthest future pages and tracks hits across 3 and 4 frames in OS Belady Optimal Paging', () => {
+    expect(optimalPageReplacement.generate(optimalPageReplacement.presets[0].input).output).toEqual({
+      faults: 6,
+      hits: 4,
+      finalFrames: [2, 4, 3],
+      evictions: [
+        { page: 7, replacedBy: 2, nextDistance: null },
+        { page: 1, replacedBy: 3, nextDistance: null },
+        { page: 0, replacedBy: 4, nextDistance: null },
+      ],
+    });
+    expect(optimalPageReplacement.generate(optimalPageReplacement.presets[1].input).output).toEqual({
+      faults: 5,
+      hits: 5,
+      finalFrames: [1, 2, 3, 5],
+      evictions: [{ page: 4, replacedBy: 5, nextDistance: null }],
+    });
+    expect(optimalPageReplacement.generate(optimalPageReplacement.presets[2].input).output).toEqual({
+      faults: 5,
+      hits: 4,
+      finalFrames: [1, 2, 5],
+      evictions: [
+        { page: 3, replacedBy: 4, nextDistance: null },
+        { page: 4, replacedBy: 5, nextDistance: null },
+      ],
+    });
+  });
+
+  it('respects precedence, parentheses, and right-associative ^ in Shunting-Yard Infix to Postfix', () => {
+    expect(shuntingYardRpn.generate(shuntingYardRpn.presets[0].input).output).toEqual({
+      rpn: ['3', '4', '2', '*', '+', '1', '-'],
+      rpnString: '3 4 2 * + 1 -',
+      pops: 3,
+    });
+    expect(shuntingYardRpn.generate(shuntingYardRpn.presets[1].input).output).toEqual({
+      rpn: ['2', '3', '+', '4', '1', '-', '*'],
+      rpnString: '2 3 + 4 1 - *',
+      pops: 3,
+    });
+    expect(shuntingYardRpn.generate(shuntingYardRpn.presets[2].input).output).toEqual({
+      rpn: ['2', '3', '2', '^', '^', '1', '+'],
+      rpnString: '2 3 2 ^ ^ 1 +',
+      pops: 3,
+    });
+  });
+
+  it('models slow start, threshold clamping, fast recovery, and timeout resets in TCP Slow Start & AIMD Control', () => {
+    expect(tcpCongestionAimd.generate(tcpCongestionAimd.presets[0].input).output).toEqual({
+      windows: [1, 2, 4, 8, 9, 10, 5, 6, 7, 8],
+      finalCwnd: 8,
+      finalSsthresh: 5,
+      finalPhase: 'congestion-avoidance',
+      totalSent: 60,
+      lossEvents: 1,
+    });
+    expect(tcpCongestionAimd.generate(tcpCongestionAimd.presets[1].input).output).toEqual({
+      windows: [1, 2, 4, 8, 9, 1, 2, 4, 5, 6],
+      finalCwnd: 6,
+      finalSsthresh: 4,
+      finalPhase: 'congestion-avoidance',
+      totalSent: 42,
+      lossEvents: 1,
+    });
+    expect(tcpCongestionAimd.generate(tcpCongestionAimd.presets[2].input).output).toEqual({
+      windows: [1, 2, 4, 6, 3, 4, 2, 3, 4, 5],
+      finalCwnd: 5,
+      finalSsthresh: 2,
+      finalPhase: 'congestion-avoidance',
+      totalSent: 34,
+      lossEvents: 2,
     });
   });
 });
