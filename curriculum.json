@@ -755,7 +755,8 @@
       "course": "operating-systems",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-23"
     },
     {
       "slug": "bst-delete-successor",
@@ -808,7 +809,8 @@
       "course": "theory",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-23"
     },
     {
       "slug": "two-phase-commit-db",
@@ -861,7 +863,8 @@
       "course": "networks",
       "difficulty": "hard",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-23"
     }
   ]
 }
