@@ -45,6 +45,9 @@ import { mlfqCpuScheduler } from '../src/problems/hard/mlfq-cpu-scheduler';
 import { optimalPageReplacement } from '../src/problems/easy/optimal-page-replacement';
 import { shuntingYardRpn } from '../src/problems/medium/shunting-yard-rpn';
 import { tcpCongestionAimd } from '../src/problems/hard/tcp-congestion-aimd';
+import { levelOrderTreeBfs } from '../src/problems/easy/level-order-tree-bfs';
+import { intervalPartitionRooms } from '../src/problems/medium/interval-partition-rooms';
+import { bipartiteMatchingKuhn } from '../src/problems/hard/bipartite-matching-kuhn';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1178,6 +1181,85 @@ describe('2026-12-23 daily trio outputs', () => {
       finalPhase: 'congestion-avoidance',
       totalSent: 34,
       lossEvents: 2,
+    });
+  });
+});
+
+describe('2026-12-24 daily trio outputs', () => {
+  it('groups nodes floor by floor with FIFO queue snapshots in Binary Tree Level-Order BFS', () => {
+    expect(levelOrderTreeBfs.generate(levelOrderTreeBfs.presets[0].input).output).toEqual({
+      levels: [['1'], ['2', '3'], ['4', '5', '6', '7']],
+      order: ['1', '2', '3', '4', '5', '6', '7'],
+      depth: 3,
+    });
+    expect(levelOrderTreeBfs.generate(levelOrderTreeBfs.presets[1].input).output).toEqual({
+      levels: [['8'], ['4', '12'], ['2', '10', '15'], ['3', '9']],
+      order: ['8', '4', '12', '2', '10', '15', '3', '9'],
+      depth: 4,
+    });
+    expect(levelOrderTreeBfs.generate(levelOrderTreeBfs.presets[2].input).output).toEqual({
+      levels: [['A'], ['B'], ['C'], ['D']],
+      order: ['A', 'B', 'C', 'D'],
+      depth: 4,
+    });
+  });
+
+  it('reuses earliest-finishing rooms and hits peak overlap depth in Meeting Rooms', () => {
+    expect(intervalPartitionRooms.generate(intervalPartitionRooms.presets[0].input).output).toEqual({
+      minRooms: 3,
+      assignments: [
+        { id: 'L1', room: 1, start: 0, end: 3 },
+        { id: 'L2', room: 2, start: 1, end: 4 },
+        { id: 'L3', room: 3, start: 2, end: 6 },
+        { id: 'L4', room: 1, start: 3, end: 7 },
+        { id: 'L5', room: 2, start: 5, end: 8 },
+        { id: 'L6', room: 3, start: 6, end: 10 },
+      ],
+      rooms: { 1: ['L1', 'L4'], 2: ['L2', 'L5'], 3: ['L3', 'L6'] },
+    });
+    expect(intervalPartitionRooms.generate(intervalPartitionRooms.presets[1].input).output).toEqual({
+      minRooms: 4,
+      assignments: [
+        { id: 'A', room: 1, start: 0, end: 5 },
+        { id: 'B', room: 2, start: 1, end: 4 },
+        { id: 'C', room: 3, start: 2, end: 6 },
+        { id: 'D', room: 4, start: 3, end: 8 },
+        { id: 'E', room: 2, start: 4, end: 9 },
+        { id: 'F', room: 1, start: 7, end: 10 },
+      ],
+      rooms: { 1: ['A', 'F'], 2: ['B', 'E'], 3: ['C'], 4: ['D'] },
+    });
+    expect(intervalPartitionRooms.generate(intervalPartitionRooms.presets[2].input).output).toEqual({
+      minRooms: 2,
+      assignments: [
+        { id: 'T1', room: 1, start: 0, end: 2 },
+        { id: 'T2', room: 2, start: 1, end: 3 },
+        { id: 'T3', room: 1, start: 2, end: 5 },
+        { id: 'T4', room: 2, start: 3, end: 6 },
+        { id: 'T5', room: 1, start: 5, end: 8 },
+      ],
+      rooms: { 1: ['T1', 'T3', 'T5'], 2: ['T2', 'T4'] },
+    });
+  });
+
+  it('finds augmenting chains, partner swaps, and Hall bottlenecks in Bipartite Max Matching', () => {
+    expect(bipartiteMatchingKuhn.generate(bipartiteMatchingKuhn.presets[0].input).output).toEqual({
+      maxMatching: 3,
+      pairs: [['L1', 'R2'], ['L2', 'R3'], ['L3', 'R1']],
+      reassignments: 2,
+      unmatchedLeft: [],
+    });
+    expect(bipartiteMatchingKuhn.generate(bipartiteMatchingKuhn.presets[1].input).output).toEqual({
+      maxMatching: 3,
+      pairs: [['A1', 'B3'], ['A2', 'B2'], ['A3', 'B1']],
+      reassignments: 2,
+      unmatchedLeft: ['A4'],
+    });
+    expect(bipartiteMatchingKuhn.generate(bipartiteMatchingKuhn.presets[2].input).output).toEqual({
+      maxMatching: 4,
+      pairs: [['T1', 'S2'], ['T2', 'S3'], ['T3', 'S4'], ['T4', 'S1']],
+      reassignments: 3,
+      unmatchedLeft: [],
     });
   });
 });
