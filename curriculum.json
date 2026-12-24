@@ -865,6 +865,153 @@
       "stageKind": "array",
       "status": "done",
       "completedOn": "2026-12-23"
+    },
+    {
+      "slug": "level-order-tree-bfs",
+      "title": "Binary Tree Level-Order BFS",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-24"
+    },
+    {
+      "slug": "postfix-rpn-eval",
+      "title": "Postfix (RPN) Stack Evaluator",
+      "course": "theory",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "stop-and-wait-arq",
+      "title": "Stop-and-Wait ARQ Protocol",
+      "course": "networks",
+      "difficulty": "easy",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "double-hashing-probe",
+      "title": "Hash Table Double Hashing",
+      "course": "databases",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "assign-cookies-greedy",
+      "title": "Assign Cookies (Greedy Match)",
+      "course": "greedy",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "flood-fill-grid",
+      "title": "Flood Fill Paint Bucket Grid",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "interval-partition-rooms",
+      "title": "Meeting Rooms (Interval Partitioning)",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-24"
+    },
+    {
+      "slug": "union-find-disjoint-set",
+      "title": "Union-Find & Path Compression",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "rotten-oranges-bfs",
+      "title": "Multi-Source BFS Wave Grid",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "lfu-cache-eviction",
+      "title": "OS LFU Cache Eviction",
+      "course": "operating-systems",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "mvcc-snapshot-isolation",
+      "title": "Database MVCC Snapshot Isolation",
+      "course": "databases",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "rod-cutting-dp",
+      "title": "Rod Cutting Revenue DP",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "bipartite-matching-kuhn",
+      "title": "Bipartite Max Matching (Augmenting Paths)",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "done",
+      "completedOn": "2026-12-24"
+    },
+    {
+      "slug": "ll1-predictive-parser",
+      "title": "LL(1) Predictive Parse Table",
+      "course": "theory",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "aries-wal-recovery",
+      "title": "Database ARIES WAL Recovery",
+      "course": "databases",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "fenwick-bit-tree",
+      "title": "Fenwick Tree (BIT) Prefix Sum",
+      "course": "algorithms-dsa",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "longest-palindromic-subseq",
+      "title": "Longest Palindromic Subsequence",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "eulerian-circuit-hierholzer",
+      "title": "Hierholzer's Eulerian Circuit",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
     }
   ]
 }

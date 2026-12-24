@@ -31,6 +31,7 @@ import { dhcpDoraHandshake } from './easy/dhcp-dora-handshake';
 import { symmetricTreeCheck } from './easy/symmetric-tree-check';
 import { pascalBinomialGrid } from './easy/pascal-binomial-grid';
 import { optimalPageReplacement } from './easy/optimal-page-replacement';
+import { levelOrderTreeBfs } from './easy/level-order-tree-bfs';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -63,6 +64,7 @@ import { minPathSumGrid } from './medium/min-path-sum-grid';
 import { quickselectKth } from './medium/quickselect-kth';
 import { tokenBucketLimiter } from './medium/token-bucket-limiter';
 import { shuntingYardRpn } from './medium/shunting-yard-rpn';
+import { intervalPartitionRooms } from './medium/interval-partition-rooms';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -95,6 +97,7 @@ import { tarjanBridgesGraph } from './hard/tarjan-bridges-graph';
 import { wildcardMatchGrid } from './hard/wildcard-match-grid';
 import { mlfqCpuScheduler } from './hard/mlfq-cpu-scheduler';
 import { tcpCongestionAimd } from './hard/tcp-congestion-aimd';
+import { bipartiteMatchingKuhn } from './hard/bipartite-matching-kuhn';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -130,6 +133,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   symmetricTreeCheck,
   pascalBinomialGrid,
   optimalPageReplacement,
+  levelOrderTreeBfs,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -162,6 +166,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   quickselectKth,
   tokenBucketLimiter,
   shuntingYardRpn,
+  intervalPartitionRooms,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -194,4 +199,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   wildcardMatchGrid,
   mlfqCpuScheduler,
   tcpCongestionAimd,
+  bipartiteMatchingKuhn,
 ];
