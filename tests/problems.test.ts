@@ -48,6 +48,9 @@ import { tcpCongestionAimd } from '../src/problems/hard/tcp-congestion-aimd';
 import { levelOrderTreeBfs } from '../src/problems/easy/level-order-tree-bfs';
 import { intervalPartitionRooms } from '../src/problems/medium/interval-partition-rooms';
 import { bipartiteMatchingKuhn } from '../src/problems/hard/bipartite-matching-kuhn';
+import { postfixRpnEval } from '../src/problems/easy/postfix-rpn-eval';
+import { unionFindDisjointSet } from '../src/problems/medium/union-find-disjoint-set';
+import { ll1PredictiveParser } from '../src/problems/hard/ll1-predictive-parser';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1260,6 +1263,92 @@ describe('2026-12-24 daily trio outputs', () => {
       pairs: [['T1', 'S2'], ['T2', 'S3'], ['T3', 'S4'], ['T4', 'S1']],
       reassignments: 3,
       unmatchedLeft: [],
+    });
+  });
+});
+
+describe('2026-12-25 daily trio outputs', () => {
+  it('evaluates postfix expressions respecting b-then-a pop order in Postfix (RPN) Stack Evaluator', () => {
+    expect(postfixRpnEval.generate(postfixRpnEval.presets[0].input).output).toEqual({
+      value: 10,
+      maxStackDepth: 3,
+      opsCount: 3,
+    });
+    expect(postfixRpnEval.generate(postfixRpnEval.presets[1].input).output).toEqual({
+      value: 9,
+      maxStackDepth: 4,
+      opsCount: 4,
+    });
+    expect(postfixRpnEval.generate(postfixRpnEval.presets[2].input).output).toEqual({
+      value: 5,
+      maxStackDepth: 3,
+      opsCount: 4,
+    });
+  });
+
+  it('maintains union-by-rank and flattens find chains in Union-Find & Path Compression', () => {
+    expect(unionFindDisjointSet.generate(unionFindDisjointSet.presets[0].input).output).toEqual({
+      parents: [0, 0, 0, 0, 0, 4, 0, 0],
+      ranks: [3, 0, 1, 0, 2, 0, 1, 0],
+      components: 1,
+      compressions: 3,
+      findPaths: [
+        [7, 6, 4, 0],
+        [3, 2, 0],
+      ],
+    });
+    expect(unionFindDisjointSet.generate(unionFindDisjointSet.presets[1].input).output).toEqual({
+      parents: [0, 0, 0, 0, 0, 5],
+      ranks: [2, 0, 1, 0, 0, 0],
+      components: 2,
+      compressions: 1,
+      findPaths: [[5]],
+    });
+    expect(unionFindDisjointSet.generate(unionFindDisjointSet.presets[2].input).output).toEqual({
+      parents: [0, 0, 0, 0, 0, 0, 0],
+      ranks: [2, 0, 1, 0, 1, 0, 0],
+      components: 1,
+      compressions: 3,
+      findPaths: [
+        [5, 4, 0],
+        [6, 4, 0],
+      ],
+    });
+  });
+
+  it('constructs LL(1) parse tables, catches FIRST/FOLLOW conflicts, and parses deterministically', () => {
+    expect(ll1PredictiveParser.generate(ll1PredictiveParser.presets[0].input).output).toEqual({
+      isLl1: true,
+      accepted: true,
+      conflicts: [],
+      derivations: [
+        "E->TE'",
+        "T->FT'",
+        'F->id',
+        "T'->ε",
+        "E'->+TE'",
+        "T->FT'",
+        'F->id',
+        "T'->*FT'",
+        'F->id',
+        "T'->ε",
+        "E'->ε",
+      ],
+      errorAt: null,
+    });
+    expect(ll1PredictiveParser.generate(ll1PredictiveParser.presets[1].input).output).toEqual({
+      isLl1: true,
+      accepted: false,
+      conflicts: [],
+      derivations: ['S->AB', 'A->aA', 'A->ε', 'B->bB'],
+      errorAt: 'M[B, a]',
+    });
+    expect(ll1PredictiveParser.generate(ll1PredictiveParser.presets[2].input).output).toEqual({
+      isLl1: false,
+      accepted: false,
+      conflicts: ["M[S', e]"],
+      derivations: [],
+      errorAt: null,
     });
   });
 });
