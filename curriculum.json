@@ -881,7 +881,8 @@
       "course": "theory",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-25"
     },
     {
       "slug": "stop-and-wait-arq",
@@ -930,7 +931,8 @@
       "course": "graphs-trees",
       "difficulty": "medium",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-25"
     },
     {
       "slug": "rotten-oranges-bfs",
@@ -979,7 +981,8 @@
       "course": "theory",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-25"
     },
     {
       "slug": "aries-wal-recovery",

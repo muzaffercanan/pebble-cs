@@ -32,6 +32,7 @@ import { symmetricTreeCheck } from './easy/symmetric-tree-check';
 import { pascalBinomialGrid } from './easy/pascal-binomial-grid';
 import { optimalPageReplacement } from './easy/optimal-page-replacement';
 import { levelOrderTreeBfs } from './easy/level-order-tree-bfs';
+import { postfixRpnEval } from './easy/postfix-rpn-eval';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -65,6 +66,7 @@ import { quickselectKth } from './medium/quickselect-kth';
 import { tokenBucketLimiter } from './medium/token-bucket-limiter';
 import { shuntingYardRpn } from './medium/shunting-yard-rpn';
 import { intervalPartitionRooms } from './medium/interval-partition-rooms';
+import { unionFindDisjointSet } from './medium/union-find-disjoint-set';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -98,6 +100,7 @@ import { wildcardMatchGrid } from './hard/wildcard-match-grid';
 import { mlfqCpuScheduler } from './hard/mlfq-cpu-scheduler';
 import { tcpCongestionAimd } from './hard/tcp-congestion-aimd';
 import { bipartiteMatchingKuhn } from './hard/bipartite-matching-kuhn';
+import { ll1PredictiveParser } from './hard/ll1-predictive-parser';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -134,6 +137,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   pascalBinomialGrid,
   optimalPageReplacement,
   levelOrderTreeBfs,
+  postfixRpnEval,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -167,6 +171,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   tokenBucketLimiter,
   shuntingYardRpn,
   intervalPartitionRooms,
+  unionFindDisjointSet,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -200,4 +205,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   mlfqCpuScheduler,
   tcpCongestionAimd,
   bipartiteMatchingKuhn,
+  ll1PredictiveParser,
 ];
