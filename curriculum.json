@@ -890,7 +890,8 @@
       "course": "networks",
       "difficulty": "easy",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-26"
     },
     {
       "slug": "double-hashing-probe",
@@ -940,7 +941,8 @@
       "course": "graphs-trees",
       "difficulty": "medium",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-26"
     },
     {
       "slug": "lfu-cache-eviction",
@@ -990,7 +992,8 @@
       "course": "databases",
       "difficulty": "hard",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-26"
     },
     {
       "slug": "fenwick-bit-tree",
