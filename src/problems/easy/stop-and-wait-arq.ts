@@ -273,7 +273,11 @@ export const stopAndWaitArq: ProblemDefinition<StopAndWaitInput, StopAndWaitOutp
     }
 
     const totalMs = t;
-    const maxTime = totalMs + 2;
+    const maxEnd = steps.reduce(
+      (m, s) => Math.max(m, ...(s.scene as LaneScene).blocks.map((b) => b.end)),
+      totalMs,
+    );
+    const maxTime = maxEnd + 2;
     for (const step of steps) {
       (step.scene as LaneScene).maxTime = maxTime;
     }
