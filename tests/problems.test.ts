@@ -51,6 +51,9 @@ import { bipartiteMatchingKuhn } from '../src/problems/hard/bipartite-matching-k
 import { postfixRpnEval } from '../src/problems/easy/postfix-rpn-eval';
 import { unionFindDisjointSet } from '../src/problems/medium/union-find-disjoint-set';
 import { ll1PredictiveParser } from '../src/problems/hard/ll1-predictive-parser';
+import { stopAndWaitArq } from '../src/problems/easy/stop-and-wait-arq';
+import { rottenOrangesBfs } from '../src/problems/medium/rotten-oranges-bfs';
+import { ariesWalRecovery } from '../src/problems/hard/aries-wal-recovery';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1349,6 +1352,101 @@ describe('2026-12-25 daily trio outputs', () => {
       conflicts: ["M[S', e]"],
       derivations: [],
       errorAt: null,
+    });
+  });
+});
+
+describe('2026-12-26 daily trio outputs', () => {
+  it('handles clean flights, lost data timeouts, and lost ACK duplicate drops in Stop-and-Wait ARQ Protocol', () => {
+    expect(stopAndWaitArq.generate(stopAndWaitArq.presets[0].input).output).toEqual({
+      deliveredOrder: ['F0', 'F1'],
+      transmissions: 2,
+      retransmissions: 0,
+      duplicatesDiscarded: 0,
+      totalMs: 40,
+    });
+    expect(stopAndWaitArq.generate(stopAndWaitArq.presets[1].input).output).toEqual({
+      deliveredOrder: ['F0', 'F1'],
+      transmissions: 3,
+      retransmissions: 1,
+      duplicatesDiscarded: 0,
+      totalMs: 64,
+    });
+    expect(stopAndWaitArq.generate(stopAndWaitArq.presets[2].input).output).toEqual({
+      deliveredOrder: ['F0', 'F1'],
+      transmissions: 3,
+      retransmissions: 1,
+      duplicatesDiscarded: 1,
+      totalMs: 64,
+    });
+  });
+
+  it('computes wave minutes, arrival times, and blocked pockets in Multi-Source BFS Wave Grid', () => {
+    expect(rottenOrangesBfs.generate(rottenOrangesBfs.presets[0].input).output).toEqual({
+      minutes: 2,
+      allRotted: true,
+      remainingFresh: 0,
+      waveCounts: [2, 4, 5],
+      rottenAt: [
+        [0, 1, 2, 2],
+        [1, -1, 2, 1],
+        [2, 2, 1, 0],
+      ],
+    });
+    expect(rottenOrangesBfs.generate(rottenOrangesBfs.presets[1].input).output).toEqual({
+      minutes: -1,
+      allRotted: false,
+      remainingFresh: 1,
+      waveCounts: [1, 2, 2],
+      rottenAt: [
+        [0, 1, 2],
+        [1, 2, -1],
+        [-1, -1, -1],
+      ],
+    });
+    expect(rottenOrangesBfs.generate(rottenOrangesBfs.presets[2].input).output).toEqual({
+      minutes: 5,
+      allRotted: true,
+      remainingFresh: 0,
+      waveCounts: [1, 1, 2, 1, 2, 2],
+      rottenAt: [
+        [0, -1, 4, 5],
+        [1, 2, 3, -1],
+        [2, -1, 4, 5],
+      ],
+    });
+  });
+
+  it('rebuilds ATT/DPT, skips flushed Redos, and undoes interleaved losers with CLRs in ARIES WAL Recovery', () => {
+    expect(ariesWalRecovery.generate(ariesWalRecovery.presets[0].input).output).toEqual({
+      redoStartLsn: 1,
+      winners: ['T1'],
+      losers: ['T2'],
+      redoneLsns: [3, 5, 6],
+      skippedRedoLsns: [1],
+      undoneLsns: [6, 5, 3],
+      clrsWritten: 3,
+      finalPageLsn: { P1: 8, P2: 9 },
+    });
+    expect(ariesWalRecovery.generate(ariesWalRecovery.presets[1].input).output).toEqual({
+      redoStartLsn: 1,
+      winners: ['T3'],
+      losers: ['T1', 'T2'],
+      redoneLsns: [4, 5, 6],
+      skippedRedoLsns: [1],
+      undoneLsns: [6, 5, 4],
+      clrsWritten: 3,
+      finalPageLsn: { P1: 8, P2: 9 },
+    });
+    expect(ariesWalRecovery.generate(ariesWalRecovery.presets[2].input).output).toEqual({
+      redoStartLsn: 4,
+      winners: ['T2'],
+      losers: [],
+      redoneLsns: [4],
+      skippedRedoLsns: [],
+      undoneLsns: [],
+      clrsWritten: 0,
+      finalPageLsn: { P1: 2, P2: 4 },
     });
   });
 });
