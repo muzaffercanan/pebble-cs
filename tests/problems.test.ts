@@ -54,6 +54,9 @@ import { ll1PredictiveParser } from '../src/problems/hard/ll1-predictive-parser'
 import { stopAndWaitArq } from '../src/problems/easy/stop-and-wait-arq';
 import { rottenOrangesBfs } from '../src/problems/medium/rotten-oranges-bfs';
 import { ariesWalRecovery } from '../src/problems/hard/aries-wal-recovery';
+import { doubleHashingProbe } from '../src/problems/easy/double-hashing-probe';
+import { lfuCacheEviction } from '../src/problems/medium/lfu-cache-eviction';
+import { fenwickBitTree } from '../src/problems/hard/fenwick-bit-tree';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1447,6 +1450,78 @@ describe('2026-12-26 daily trio outputs', () => {
       undoneLsns: [],
       clrsWritten: 0,
       finalPageLsn: { P1: 2, P2: 4 },
+    });
+  });
+});
+
+describe('2026-12-27 daily trio outputs', () => {
+  it('breaks primary clustering via key-specific strides in Hash Table Double Hashing', () => {
+    expect(doubleHashingProbe.generate(doubleHashingProbe.presets[0].input).output).toEqual({
+      slots: [14, 5, null, 7, 21, 12, null],
+      totalProbes: 9,
+      placements: { 14: 0, 21: 4, 7: 3, 12: 5, 5: 1 },
+    });
+    expect(doubleHashingProbe.generate(doubleHashingProbe.presets[1].input).output).toEqual({
+      slots: [31, null, 52, 10, 24, null, 17],
+      totalProbes: 10,
+      placements: { 10: 3, 17: 6, 24: 4, 31: 0, 52: 2 },
+    });
+    expect(doubleHashingProbe.generate(doubleHashingProbe.presets[2].input).output).toEqual({
+      slots: [22, null, 33, null, 15, 44, 26, 48, null, null, null],
+      totalProbes: 12,
+      placements: { 22: 0, 33: 2, 44: 5, 15: 4, 26: 6, 48: 7 },
+    });
+  });
+
+  it('evicts lowest frequency with LRU tie-breaks in OS LFU Cache Eviction', () => {
+    expect(lfuCacheEviction.generate(lfuCacheEviction.presets[0].input).output).toEqual({
+      faults: 6,
+      hits: 2,
+      finalFrames: [1, 2, 5],
+      finalFreqs: [3, 1, 1],
+      evictions: [
+        { evicted: 2, freq: 1, replacedBy: 4, slot: 1, tieBreak: true },
+        { evicted: 3, freq: 1, replacedBy: 5, slot: 2, tieBreak: true },
+        { evicted: 4, freq: 1, replacedBy: 2, slot: 1, tieBreak: true },
+      ],
+    });
+    expect(lfuCacheEviction.generate(lfuCacheEviction.presets[1].input).output).toEqual({
+      faults: 4,
+      hits: 4,
+      finalFrames: [2, 3, 4],
+      finalFreqs: [3, 3, 1],
+      evictions: [{ evicted: 1, freq: 1, replacedBy: 4, slot: 2, tieBreak: false }],
+    });
+    expect(lfuCacheEviction.generate(lfuCacheEviction.presets[2].input).output).toEqual({
+      faults: 4,
+      hits: 2,
+      finalFrames: [5, 8],
+      finalFreqs: [3, 1],
+      evictions: [
+        { evicted: 6, freq: 1, replacedBy: 7, slot: 1, tieBreak: false },
+        { evicted: 7, freq: 1, replacedBy: 8, slot: 1, tieBreak: false },
+      ],
+    });
+  });
+
+  it('computes prefix sums, LSB carry updates, and range differences in Fenwick Tree (BIT)', () => {
+    expect(fenwickBitTree.generate(fenwickBitTree.presets[0].input).output).toEqual({
+      queryResults: [21, 20],
+      finalBit: [0, 3, 5, 8, 18, 1, 2, 5, 28],
+      finalValues: [3, 2, 8, 5, 1, 1, 5, 3],
+      totalSum: 28,
+    });
+    expect(fenwickBitTree.generate(fenwickBitTree.presets[1].input).output).toEqual({
+      queryResults: [24, 16],
+      finalBit: [0, 6, 10, 2, 19, 3, 5, 6],
+      finalValues: [6, 4, 2, 7, 3, 2, 6],
+      totalSum: 30,
+    });
+    expect(fenwickBitTree.generate(fenwickBitTree.presets[2].input).output).toEqual({
+      queryResults: [10, 19],
+      finalBit: [0, 4, 5, 3, 10, 4, 9],
+      finalValues: [4, 1, 3, 2, 4, 5],
+      totalSum: 19,
     });
   });
 });
