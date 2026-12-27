@@ -34,6 +34,7 @@ import { optimalPageReplacement } from './easy/optimal-page-replacement';
 import { levelOrderTreeBfs } from './easy/level-order-tree-bfs';
 import { postfixRpnEval } from './easy/postfix-rpn-eval';
 import { stopAndWaitArq } from './easy/stop-and-wait-arq';
+import { doubleHashingProbe } from './easy/double-hashing-probe';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -69,6 +70,7 @@ import { shuntingYardRpn } from './medium/shunting-yard-rpn';
 import { intervalPartitionRooms } from './medium/interval-partition-rooms';
 import { unionFindDisjointSet } from './medium/union-find-disjoint-set';
 import { rottenOrangesBfs } from './medium/rotten-oranges-bfs';
+import { lfuCacheEviction } from './medium/lfu-cache-eviction';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -104,6 +106,7 @@ import { tcpCongestionAimd } from './hard/tcp-congestion-aimd';
 import { bipartiteMatchingKuhn } from './hard/bipartite-matching-kuhn';
 import { ll1PredictiveParser } from './hard/ll1-predictive-parser';
 import { ariesWalRecovery } from './hard/aries-wal-recovery';
+import { fenwickBitTree } from './hard/fenwick-bit-tree';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -142,6 +145,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   levelOrderTreeBfs,
   postfixRpnEval,
   stopAndWaitArq,
+  doubleHashingProbe,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -177,6 +181,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   intervalPartitionRooms,
   unionFindDisjointSet,
   rottenOrangesBfs,
+  lfuCacheEviction,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -212,4 +217,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   bipartiteMatchingKuhn,
   ll1PredictiveParser,
   ariesWalRecovery,
+  fenwickBitTree,
 ];

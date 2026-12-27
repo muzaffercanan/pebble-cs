@@ -899,7 +899,8 @@
       "course": "databases",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-27"
     },
     {
       "slug": "assign-cookies-greedy",
@@ -950,7 +951,8 @@
       "course": "operating-systems",
       "difficulty": "medium",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-27"
     },
     {
       "slug": "mvcc-snapshot-isolation",
@@ -1001,7 +1003,8 @@
       "course": "algorithms-dsa",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-27"
     },
     {
       "slug": "longest-palindromic-subseq",
