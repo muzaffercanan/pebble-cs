@@ -57,6 +57,9 @@ import { ariesWalRecovery } from '../src/problems/hard/aries-wal-recovery';
 import { doubleHashingProbe } from '../src/problems/easy/double-hashing-probe';
 import { lfuCacheEviction } from '../src/problems/medium/lfu-cache-eviction';
 import { fenwickBitTree } from '../src/problems/hard/fenwick-bit-tree';
+import { assignCookiesGreedy } from '../src/problems/easy/assign-cookies-greedy';
+import { mvccSnapshotIsolation } from '../src/problems/medium/mvcc-snapshot-isolation';
+import { longestPalindromicSubseq } from '../src/problems/hard/longest-palindromic-subseq';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1522,6 +1525,103 @@ describe('2026-12-27 daily trio outputs', () => {
       finalBit: [0, 4, 5, 3, 10, 4, 9],
       finalValues: [4, 1, 3, 2, 4, 5],
       totalSum: 19,
+    });
+  });
+});
+
+describe('2026-12-28 daily trio outputs', () => {
+  it('matches smallest sufficient cookies and skips useless ones in Assign Cookies (Greedy Match)', () => {
+    expect(assignCookiesGreedy.generate(assignCookiesGreedy.presets[0].input).output).toEqual({
+      satisfied: 2,
+      pairs: [
+        { greed: 1, cookie: 1 },
+        { greed: 2, cookie: 2 },
+      ],
+      wastedCookies: [1],
+      unmetChildren: [3],
+    });
+    expect(assignCookiesGreedy.generate(assignCookiesGreedy.presets[1].input).output).toEqual({
+      satisfied: 3,
+      pairs: [
+        { greed: 1, cookie: 1 },
+        { greed: 2, cookie: 2 },
+        { greed: 3, cookie: 5 },
+      ],
+      wastedCookies: [],
+      unmetChildren: [4],
+    });
+    expect(assignCookiesGreedy.generate(assignCookiesGreedy.presets[2].input).output).toEqual({
+      satisfied: 3,
+      pairs: [
+        { greed: 1, cookie: 1 },
+        { greed: 2, cookie: 2 },
+        { greed: 3, cookie: 3 },
+      ],
+      wastedCookies: [4],
+      unmetChildren: [],
+    });
+  });
+
+  it('serves snapshot reads, enforces first-committer-wins, and exposes write skew in MVCC', () => {
+    expect(mvccSnapshotIsolation.generate(mvccSnapshotIsolation.presets[0].input).output).toEqual({
+      committed: [2, 1],
+      aborted: [],
+      reads: [
+        { tx: 1, row: 'X', value: 10, version: 'v0' },
+        { tx: 1, row: 'X', value: 10, version: 'v0' },
+      ],
+      finalRows: { X: 20 },
+    });
+    expect(mvccSnapshotIsolation.generate(mvccSnapshotIsolation.presets[1].input).output).toEqual({
+      committed: [1],
+      aborted: [2],
+      reads: [],
+      finalRows: { X: 20 },
+    });
+    expect(mvccSnapshotIsolation.generate(mvccSnapshotIsolation.presets[2].input).output).toEqual({
+      committed: [1, 2],
+      aborted: [],
+      reads: [
+        { tx: 1, row: 'Y', value: 100, version: 'v0' },
+        { tx: 2, row: 'X', value: 100, version: 'v0' },
+      ],
+      finalRows: { X: 0, Y: 0 },
+    });
+  });
+
+  it('computes interval DP tables and palindromic subsequences in Longest Palindromic Subsequence', () => {
+    expect(longestPalindromicSubseq.generate(longestPalindromicSubseq.presets[0].input).output).toEqual({
+      length: 4,
+      palindrome: 'BBBB',
+      table: [
+        [1, 2, 3, 3, 4],
+        [0, 1, 2, 2, 3],
+        [0, 0, 1, 1, 3],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 0, 1],
+      ],
+    });
+    expect(longestPalindromicSubseq.generate(longestPalindromicSubseq.presets[1].input).output).toEqual({
+      length: 2,
+      palindrome: 'BB',
+      table: [
+        [1, 1, 2, 2],
+        [0, 1, 2, 2],
+        [0, 0, 1, 1],
+        [0, 0, 0, 1],
+      ],
+    });
+    expect(longestPalindromicSubseq.generate(longestPalindromicSubseq.presets[2].input).output).toEqual({
+      length: 5,
+      palindrome: 'ABDBA',
+      table: [
+        [1, 1, 1, 1, 3, 5],
+        [0, 1, 1, 1, 3, 3],
+        [0, 0, 1, 1, 3, 3],
+        [0, 0, 0, 1, 1, 1],
+        [0, 0, 0, 0, 1, 1],
+        [0, 0, 0, 0, 0, 1],
+      ],
     });
   });
 });
