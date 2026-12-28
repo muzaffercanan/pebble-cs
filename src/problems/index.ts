@@ -35,6 +35,7 @@ import { levelOrderTreeBfs } from './easy/level-order-tree-bfs';
 import { postfixRpnEval } from './easy/postfix-rpn-eval';
 import { stopAndWaitArq } from './easy/stop-and-wait-arq';
 import { doubleHashingProbe } from './easy/double-hashing-probe';
+import { assignCookiesGreedy } from './easy/assign-cookies-greedy';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -71,6 +72,7 @@ import { intervalPartitionRooms } from './medium/interval-partition-rooms';
 import { unionFindDisjointSet } from './medium/union-find-disjoint-set';
 import { rottenOrangesBfs } from './medium/rotten-oranges-bfs';
 import { lfuCacheEviction } from './medium/lfu-cache-eviction';
+import { mvccSnapshotIsolation } from './medium/mvcc-snapshot-isolation';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -107,6 +109,7 @@ import { bipartiteMatchingKuhn } from './hard/bipartite-matching-kuhn';
 import { ll1PredictiveParser } from './hard/ll1-predictive-parser';
 import { ariesWalRecovery } from './hard/aries-wal-recovery';
 import { fenwickBitTree } from './hard/fenwick-bit-tree';
+import { longestPalindromicSubseq } from './hard/longest-palindromic-subseq';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -146,6 +149,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   postfixRpnEval,
   stopAndWaitArq,
   doubleHashingProbe,
+  assignCookiesGreedy,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -182,6 +186,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   unionFindDisjointSet,
   rottenOrangesBfs,
   lfuCacheEviction,
+  mvccSnapshotIsolation,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -218,4 +223,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   ll1PredictiveParser,
   ariesWalRecovery,
   fenwickBitTree,
+  longestPalindromicSubseq,
 ];

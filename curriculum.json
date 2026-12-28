@@ -908,7 +908,8 @@
       "course": "greedy",
       "difficulty": "easy",
       "stageKind": "array",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-28"
     },
     {
       "slug": "flood-fill-grid",
@@ -960,7 +961,8 @@
       "course": "databases",
       "difficulty": "medium",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-28"
     },
     {
       "slug": "rod-cutting-dp",
@@ -1012,7 +1014,8 @@
       "course": "dynamic-programming",
       "difficulty": "hard",
       "stageKind": "grid",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-28"
     },
     {
       "slug": "eulerian-circuit-hierholzer",
