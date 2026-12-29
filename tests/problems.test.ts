@@ -60,6 +60,9 @@ import { fenwickBitTree } from '../src/problems/hard/fenwick-bit-tree';
 import { assignCookiesGreedy } from '../src/problems/easy/assign-cookies-greedy';
 import { mvccSnapshotIsolation } from '../src/problems/medium/mvcc-snapshot-isolation';
 import { longestPalindromicSubseq } from '../src/problems/hard/longest-palindromic-subseq';
+import { floodFillGrid } from '../src/problems/easy/flood-fill-grid';
+import { rodCuttingDp } from '../src/problems/medium/rod-cutting-dp';
+import { eulerianCircuitHierholzer } from '../src/problems/hard/eulerian-circuit-hierholzer';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1622,6 +1625,77 @@ describe('2026-12-28 daily trio outputs', () => {
         [0, 0, 0, 0, 1, 1],
         [0, 0, 0, 0, 0, 1],
       ],
+    });
+  });
+});
+
+describe('2026-12-29 daily trio outputs', () => {
+  it('paints connected regions, ignores diagonals, and skips matching colors in Flood Fill', () => {
+    expect(floodFillGrid.generate(floodFillGrid.presets[0].input).output).toEqual({
+      grid: [
+        [3, 3, 2, 0],
+        [3, 3, 0, 2],
+        [0, 3, 2, 2],
+      ],
+      paintedCount: 5,
+      origColor: 1,
+      skippedSameColor: false,
+    });
+    expect(floodFillGrid.generate(floodFillGrid.presets[1].input).output).toEqual({
+      grid: [
+        [4, 4, 0],
+        [4, 0, 1],
+        [0, 1, 1],
+      ],
+      paintedCount: 3,
+      origColor: 1,
+      skippedSameColor: false,
+    });
+    expect(floodFillGrid.generate(floodFillGrid.presets[2].input).output).toEqual({
+      grid: [
+        [2, 2, 1],
+        [2, 1, 1],
+        [0, 2, 2],
+      ],
+      paintedCount: 0,
+      origColor: 2,
+      skippedSameColor: true,
+    });
+  });
+
+  it('maximizes rod revenue and recovers cut pieces in Rod Cutting Revenue DP', () => {
+    expect(rodCuttingDp.generate(rodCuttingDp.presets[0].input).output).toEqual({
+      maxRevenue: 10,
+      cuts: [2, 2],
+      dp: [0, 1, 5, 8, 10],
+    });
+    expect(rodCuttingDp.generate(rodCuttingDp.presets[1].input).output).toEqual({
+      maxRevenue: 17,
+      cuts: [6],
+      dp: [0, 1, 5, 8, 10, 13, 17],
+    });
+    expect(rodCuttingDp.generate(rodCuttingDp.presets[2].input).output).toEqual({
+      maxRevenue: 12,
+      cuts: [1, 2, 2],
+      dp: [0, 2, 5, 7, 10, 12],
+    });
+  });
+
+  it("splices subtours and flags degree imbalances in Hierholzer's Eulerian Circuit", () => {
+    expect(eulerianCircuitHierholzer.generate(eulerianCircuitHierholzer.presets[0].input).output).toEqual({
+      hasCircuit: true,
+      circuit: ['A', 'B', 'D', 'E', 'B', 'C', 'A'],
+      imbalancedNodes: [],
+    });
+    expect(eulerianCircuitHierholzer.generate(eulerianCircuitHierholzer.presets[1].input).output).toEqual({
+      hasCircuit: true,
+      circuit: ['S', 'U', 'W', 'X', 'U', 'V', 'Y', 'V', 'S'],
+      imbalancedNodes: [],
+    });
+    expect(eulerianCircuitHierholzer.generate(eulerianCircuitHierholzer.presets[2].input).output).toEqual({
+      hasCircuit: false,
+      circuit: [],
+      imbalancedNodes: ['B', 'D'],
     });
   });
 });
