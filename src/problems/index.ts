@@ -36,6 +36,7 @@ import { postfixRpnEval } from './easy/postfix-rpn-eval';
 import { stopAndWaitArq } from './easy/stop-and-wait-arq';
 import { doubleHashingProbe } from './easy/double-hashing-probe';
 import { assignCookiesGreedy } from './easy/assign-cookies-greedy';
+import { floodFillGrid } from './easy/flood-fill-grid';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -73,6 +74,7 @@ import { unionFindDisjointSet } from './medium/union-find-disjoint-set';
 import { rottenOrangesBfs } from './medium/rotten-oranges-bfs';
 import { lfuCacheEviction } from './medium/lfu-cache-eviction';
 import { mvccSnapshotIsolation } from './medium/mvcc-snapshot-isolation';
+import { rodCuttingDp } from './medium/rod-cutting-dp';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -110,6 +112,7 @@ import { ll1PredictiveParser } from './hard/ll1-predictive-parser';
 import { ariesWalRecovery } from './hard/aries-wal-recovery';
 import { fenwickBitTree } from './hard/fenwick-bit-tree';
 import { longestPalindromicSubseq } from './hard/longest-palindromic-subseq';
+import { eulerianCircuitHierholzer } from './hard/eulerian-circuit-hierholzer';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -150,6 +153,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   stopAndWaitArq,
   doubleHashingProbe,
   assignCookiesGreedy,
+  floodFillGrid,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -187,6 +191,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   rottenOrangesBfs,
   lfuCacheEviction,
   mvccSnapshotIsolation,
+  rodCuttingDp,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -224,4 +229,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   ariesWalRecovery,
   fenwickBitTree,
   longestPalindromicSubseq,
+  eulerianCircuitHierholzer,
 ];
