@@ -63,6 +63,9 @@ import { longestPalindromicSubseq } from '../src/problems/hard/longest-palindrom
 import { floodFillGrid } from '../src/problems/easy/flood-fill-grid';
 import { rodCuttingDp } from '../src/problems/medium/rod-cutting-dp';
 import { eulerianCircuitHierholzer } from '../src/problems/hard/eulerian-circuit-hierholzer';
+import { bstInsertWalk } from '../src/problems/easy/bst-insert-walk';
+import { mergeIntervalsSweep } from '../src/problems/medium/merge-intervals-sweep';
+import { burstBalloonsDp } from '../src/problems/hard/burst-balloons-dp';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1696,6 +1699,85 @@ describe('2026-12-29 daily trio outputs', () => {
       hasCircuit: false,
       circuit: [],
       imbalancedNodes: ['B', 'D'],
+    });
+  });
+});
+
+describe('2026-12-30 daily trio outputs', () => {
+  it('steers keys to open leaves and skips duplicates in Binary Search Tree Insert', () => {
+    expect(bstInsertWalk.generate(bstInsertWalk.presets[0].input).output).toEqual({
+      inserted: true,
+      comparisons: 3,
+      parentKey: 15,
+      side: 'right',
+      inOrder: [5, 10, 15, 17, 20, 25, 30, 35],
+      levelOrder: [20, 10, 30, 5, 15, 25, 35, 17],
+    });
+    expect(bstInsertWalk.generate(bstInsertWalk.presets[1].input).output).toEqual({
+      inserted: false,
+      comparisons: 3,
+      parentKey: 30,
+      side: 'duplicate',
+      inOrder: [5, 10, 15, 20, 25, 30, 35],
+      levelOrder: [20, 10, 30, 5, 15, 25, 35],
+    });
+    expect(bstInsertWalk.generate(bstInsertWalk.presets[2].input).output).toEqual({
+      inserted: true,
+      comparisons: 3,
+      parentKey: 10,
+      side: 'left',
+      inOrder: [5, 10, 20, 30],
+      levelOrder: [30, 20, 10, 5],
+    });
+  });
+
+  it('merges overlaps, touching endpoints, and swallowed spans in Merge Overlapping Intervals', () => {
+    expect(mergeIntervalsSweep.generate(mergeIntervalsSweep.presets[0].input).output).toEqual({
+      merged: [[1, 7], [8, 10], [15, 18]],
+      mergeCount: 2,
+      keptCount: 3,
+    });
+    expect(mergeIntervalsSweep.generate(mergeIntervalsSweep.presets[1].input).output).toEqual({
+      merged: [[1, 12]],
+      mergeCount: 3,
+      keptCount: 1,
+    });
+    expect(mergeIntervalsSweep.generate(mergeIntervalsSweep.presets[2].input).output).toEqual({
+      merged: [[1, 3], [4, 6], [7, 9], [10, 12]],
+      mergeCount: 0,
+      keptCount: 4,
+    });
+  });
+
+  it('computes optimal last-burst intervals and burst order in Burst Balloons Interval DP', () => {
+    expect(burstBalloonsDp.generate(burstBalloonsDp.presets[0].input).output).toEqual({
+      maxCoins: 167,
+      burstOrder: [1, 5, 3, 8],
+      table: [
+        [3, 30, 159, 167],
+        [0, 15, 135, 159],
+        [0, 0, 40, 48],
+        [0, 0, 0, 40],
+      ],
+    });
+    expect(burstBalloonsDp.generate(burstBalloonsDp.presets[1].input).output).toEqual({
+      maxCoins: 36,
+      burstOrder: [1, 2, 9],
+      table: [
+        [9, 27, 36],
+        [0, 18, 27],
+        [0, 0, 18],
+      ],
+    });
+    expect(burstBalloonsDp.generate(burstBalloonsDp.presets[2].input).output).toEqual({
+      maxCoins: 116,
+      burstOrder: [2, 5, 3, 4],
+      table: [
+        [8, 60, 112, 116],
+        [0, 40, 100, 112],
+        [0, 0, 30, 36],
+        [0, 0, 0, 15],
+      ],
     });
   });
 });
