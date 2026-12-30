@@ -37,6 +37,7 @@ import { stopAndWaitArq } from './easy/stop-and-wait-arq';
 import { doubleHashingProbe } from './easy/double-hashing-probe';
 import { assignCookiesGreedy } from './easy/assign-cookies-greedy';
 import { floodFillGrid } from './easy/flood-fill-grid';
+import { bstInsertWalk } from './easy/bst-insert-walk';
 import { intervalScheduling } from './medium/interval-scheduling';
 import { coinChangeDp } from './medium/coin-change-dp';
 import { cpuRoundRobin } from './medium/cpu-round-robin';
@@ -75,6 +76,7 @@ import { rottenOrangesBfs } from './medium/rotten-oranges-bfs';
 import { lfuCacheEviction } from './medium/lfu-cache-eviction';
 import { mvccSnapshotIsolation } from './medium/mvcc-snapshot-isolation';
 import { rodCuttingDp } from './medium/rod-cutting-dp';
+import { mergeIntervalsSweep } from './medium/merge-intervals-sweep';
 import { dijkstraShortestPath } from './hard/dijkstra-shortest-path';
 import { editDistanceGrid } from './hard/edit-distance-grid';
 import { kruskalMst } from './hard/kruskal-mst';
@@ -113,6 +115,7 @@ import { ariesWalRecovery } from './hard/aries-wal-recovery';
 import { fenwickBitTree } from './hard/fenwick-bit-tree';
 import { longestPalindromicSubseq } from './hard/longest-palindromic-subseq';
 import { eulerianCircuitHierholzer } from './hard/eulerian-circuit-hierholzer';
+import { burstBalloonsDp } from './hard/burst-balloons-dp';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const PROBLEMS: ProblemDefinition<any, any>[] = [
@@ -154,6 +157,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   doubleHashingProbe,
   assignCookiesGreedy,
   floodFillGrid,
+  bstInsertWalk,
   intervalScheduling,
   coinChangeDp,
   cpuRoundRobin,
@@ -192,6 +196,7 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   lfuCacheEviction,
   mvccSnapshotIsolation,
   rodCuttingDp,
+  mergeIntervalsSweep,
   dijkstraShortestPath,
   editDistanceGrid,
   kruskalMst,
@@ -230,4 +235,5 @@ export const PROBLEMS: ProblemDefinition<any, any>[] = [
   fenwickBitTree,
   longestPalindromicSubseq,
   eulerianCircuitHierholzer,
+  burstBalloonsDp,
 ];

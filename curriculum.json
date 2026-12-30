@@ -1027,6 +1027,153 @@
       "stageKind": "graph",
       "status": "done",
       "completedOn": "2026-12-29"
+    },
+    {
+      "slug": "bst-insert-walk",
+      "title": "Binary Search Tree Insert",
+      "course": "graphs-trees",
+      "difficulty": "easy",
+      "stageKind": "tree",
+      "status": "done",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "slug": "fcfs-cpu-scheduler",
+      "title": "OS First-Come First-Served CPU",
+      "course": "operating-systems",
+      "difficulty": "easy",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "lemonade-change-greedy",
+      "title": "Lemonade Stand Greedy Change",
+      "course": "greedy",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "quadratic-probing-hash",
+      "title": "Hash Table Quadratic Probing",
+      "course": "databases",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "island-perimeter-grid",
+      "title": "Island Perimeter Neighbor Scan",
+      "course": "algorithms-dsa",
+      "difficulty": "easy",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "counting-bits-dp",
+      "title": "Counting Set Bits DP",
+      "course": "dynamic-programming",
+      "difficulty": "easy",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "merge-intervals-sweep",
+      "title": "Merge Overlapping Intervals",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "done",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "slug": "heapify-bottom-up",
+      "title": "Floyd's Bottom-Up Heapify",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "trapping-rain-water",
+      "title": "Trapping Rain Water Two-Pointer",
+      "course": "algorithms-dsa",
+      "difficulty": "medium",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "number-of-islands-grid",
+      "title": "Count Islands DFS Grid",
+      "course": "graphs-trees",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "task-scheduler-cooldown",
+      "title": "CPU Task Cooldown Scheduler",
+      "course": "greedy",
+      "difficulty": "medium",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "partition-equal-subset",
+      "title": "Partition Equal Subset DP",
+      "course": "dynamic-programming",
+      "difficulty": "medium",
+      "stageKind": "grid",
+      "status": "queued"
+    },
+    {
+      "slug": "burst-balloons-dp",
+      "title": "Burst Balloons Interval DP",
+      "course": "dynamic-programming",
+      "difficulty": "hard",
+      "stageKind": "grid",
+      "status": "done",
+      "completedOn": "2026-12-30"
+    },
+    {
+      "slug": "splay-tree-zig-zag",
+      "title": "Splay Tree Zig-Zag Rotation",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "tree",
+      "status": "queued"
+    },
+    {
+      "slug": "z-algorithm-string",
+      "title": "Z-Algorithm Linear String Match",
+      "course": "theory",
+      "difficulty": "hard",
+      "stageKind": "array",
+      "status": "queued"
+    },
+    {
+      "slug": "paxos-synod-consensus",
+      "title": "Single-Decree Paxos Consensus",
+      "course": "networks",
+      "difficulty": "hard",
+      "stageKind": "lane",
+      "status": "queued"
+    },
+    {
+      "slug": "articulation-points-tarjan",
+      "title": "Tarjan's Articulation Points",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
+    },
+    {
+      "slug": "dinic-blocking-flow",
+      "title": "Dinic's Level Graph & Max Flow",
+      "course": "graphs-trees",
+      "difficulty": "hard",
+      "stageKind": "graph",
+      "status": "queued"
     }
   ]
 }
