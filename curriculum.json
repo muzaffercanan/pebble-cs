@@ -1043,7 +1043,8 @@
       "course": "operating-systems",
       "difficulty": "easy",
       "stageKind": "lane",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-31"
     },
     {
       "slug": "lemonade-change-greedy",
@@ -1092,7 +1093,8 @@
       "course": "graphs-trees",
       "difficulty": "medium",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-31"
     },
     {
       "slug": "trapping-rain-water",
@@ -1141,7 +1143,8 @@
       "course": "graphs-trees",
       "difficulty": "hard",
       "stageKind": "tree",
-      "status": "queued"
+      "status": "done",
+      "completedOn": "2026-12-31"
     },
     {
       "slug": "z-algorithm-string",
