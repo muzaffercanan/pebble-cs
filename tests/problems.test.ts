@@ -66,6 +66,9 @@ import { eulerianCircuitHierholzer } from '../src/problems/hard/eulerian-circuit
 import { bstInsertWalk } from '../src/problems/easy/bst-insert-walk';
 import { mergeIntervalsSweep } from '../src/problems/medium/merge-intervals-sweep';
 import { burstBalloonsDp } from '../src/problems/hard/burst-balloons-dp';
+import { fcfsCpuScheduler } from '../src/problems/easy/fcfs-cpu-scheduler';
+import { heapifyBottomUp } from '../src/problems/medium/heapify-bottom-up';
+import { splayTreeZigZag } from '../src/problems/hard/splay-tree-zig-zag';
 
 describe('Universal animation catalog invariants', () => {
   it('registers unique slugs and valid presets for every problem', () => {
@@ -1778,6 +1781,68 @@ describe('2026-12-30 daily trio outputs', () => {
         [0, 0, 30, 36],
         [0, 0, 0, 15],
       ],
+    });
+  });
+});
+
+describe('2026-12-31 daily trio outputs', () => {
+  it('computes FCFS order, convoy waits, and idle-gap completion times', () => {
+    expect(fcfsCpuScheduler.generate(fcfsCpuScheduler.presets[0].input).output).toEqual({
+      order: ['P1', 'P2', 'P3', 'P4'],
+      completionTimes: { P1: 7, P2: 9, P3: 10, P4: 12 },
+      avgWait: 5,
+      totalTime: 12,
+    });
+    expect(fcfsCpuScheduler.generate(fcfsCpuScheduler.presets[1].input).output).toEqual({
+      order: ['P1', 'P2', 'P3', 'P4'],
+      completionTimes: { P1: 2, P2: 4, P3: 7, P4: 13 },
+      avgWait: 1.5,
+      totalTime: 13,
+    });
+    expect(fcfsCpuScheduler.generate(fcfsCpuScheduler.presets[2].input).output).toEqual({
+      order: ['P1', 'P2', 'P3'],
+      completionTimes: { P1: 3, P2: 10, P3: 12 },
+      avgWait: 1.33,
+      totalTime: 12,
+    });
+  });
+
+  it("builds valid min-heaps bottom-up with exact swap and check counts in Floyd's Heapify", () => {
+    expect(heapifyBottomUp.generate(heapifyBottomUp.presets[0].input).output).toEqual({
+      heap: [1, 4, 2, 5, 9, 6, 8],
+      swaps: 4,
+      checks: 4,
+    });
+    expect(heapifyBottomUp.generate(heapifyBottomUp.presets[1].input).output).toEqual({
+      heap: [2, 3, 5, 14, 12, 7, 10, 16, 18],
+      swaps: 4,
+      checks: 6,
+    });
+    expect(heapifyBottomUp.generate(heapifyBottomUp.presets[2].input).output).toEqual({
+      heap: [1, 6, 4, 9, 15, 20, 12],
+      swaps: 4,
+      checks: 4,
+    });
+  });
+
+  it('applies Zig, Zig-Zig, Zag-Zag, and Zig-Zag rotations accurately in Splay Tree', () => {
+    expect(splayTreeZigZag.generate(splayTreeZigZag.presets[0].input).output).toEqual({
+      root: 25,
+      rotations: ['Zag-Zig@25', 'Zig@25'],
+      preOrder: [25, 20, 10, 40, 30, 50],
+      maxDepth: 2,
+    });
+    expect(splayTreeZigZag.generate(splayTreeZigZag.presets[1].input).output).toEqual({
+      root: 30,
+      rotations: ['Zig-Zig@10', 'Zig-Zig@10', 'Zig-Zag@30', 'Zag@30'],
+      preOrder: [30, 10, 20, 40, 50],
+      maxDepth: 2,
+    });
+    expect(splayTreeZigZag.generate(splayTreeZigZag.presets[2].input).output).toEqual({
+      root: 40,
+      rotations: ['Zag-Zag@40', 'Zag@40'],
+      preOrder: [40, 10, 30, 20],
+      maxDepth: 3,
     });
   });
 });
